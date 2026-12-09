@@ -1,0 +1,2410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="100 original AP Computer Science Principles practice questions with explanations."
+    />
+    <title>AP CSP — Practice Room</title>
+    <style>
+      :root {
+        --paper: #f2f0e9;
+        --white: #fffefa;
+        --ink: #20251f;
+        --muted: #687067;
+        --line: #d9d8ce;
+        --accent: #b84b2f;
+        --accent-dark: #87331f;
+        --green: #28634a;
+        --green-bg: #edf4ed;
+        --red: #9d3f32;
+        --red-bg: #f8eeeb;
+        --yellow: #eee4c8;
+        --serif: Georgia, "Times New Roman", serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.6 Arial,
+          Helvetica,
+          sans-serif;
+      }
+      button,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .topline {
+        height: 5px;
+        background: var(--accent);
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: auto;
+        padding: 0 34px 55px;
+      }
+      header {
+        height: 78px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .wordmark {
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        font-size: 16px;
+      }
+      .wordmark span {
+        font-family: var(--serif);
+        font-style: italic;
+        color: var(--accent);
+        font-weight: 400;
+      }
+      .header-right {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .intro {
+        padding: 52px 0 38px;
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 40px;
+        align-items: end;
+        border-bottom: 1px solid var(--line);
+      }
+      .kicker {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      h1 {
+        font: normal clamp(42px, 6vw, 72px)/0.98 var(--serif);
+        letter-spacing: -0.055em;
+        margin: 13px 0 18px;
+        max-width: 720px;
+      }
+      .intro p {
+        font-size: 16px;
+        color: #4f574e;
+        max-width: 650px;
+        margin: 0;
+      }
+      .intro-note {
+        border-left: 2px solid var(--accent);
+        padding: 4px 0 4px 18px;
+        color: var(--muted);
+        font-size: 13px;
+        max-width: 270px;
+        justify-self: end;
+      }
+      .intro-note strong {
+        display: block;
+        color: var(--ink);
+        font: normal 24px var(--serif);
+        margin-bottom: 5px;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 46px;
+        padding-top: 34px;
+      }
+      aside {
+        border-right: 1px solid var(--line);
+        padding-right: 24px;
+      }
+      .side-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-weight: 800;
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      .topic-list {
+        display: grid;
+        gap: 2px;
+      }
+      .topic {
+        border: 0;
+        background: transparent;
+        text-align: left;
+        padding: 8px 9px;
+        color: #424a41;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+      }
+      .topic:hover,
+      .topic.active {
+        background: #e8e5db;
+        color: var(--accent-dark);
+      }
+      .topic small {
+        font-size: 11px;
+        color: #888c81;
+      }
+      .aside-rule {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 23px 0;
+      }
+      .aside-copy {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .aside-copy strong {
+        color: var(--ink);
+      }
+      .main {
+        min-width: 0;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      .toolbar h2 {
+        font: normal 25px var(--serif);
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      select {
+        border: 1px solid var(--line);
+        background: var(--white);
+        padding: 8px 28px 8px 10px;
+        border-radius: 0;
+        color: var(--ink);
+        font-size: 12px;
+      }
+      .stats {
+        display: flex;
+        gap: 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 20px;
+      }
+      .stat {
+        padding: 11px 24px 11px 0;
+        margin-right: 24px;
+        border-right: 1px solid var(--line);
+        min-width: 100px;
+      }
+      .stat:last-child {
+        border: 0;
+      }
+      .stat span {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .stat strong {
+        font: normal 24px var(--serif);
+      }
+      .quiz {
+        background: var(--white);
+        border: 1px solid var(--line);
+        padding: clamp(22px, 4vw, 38px);
+        min-height: 430px;
+      }
+      .question-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .pill {
+        color: var(--accent-dark);
+        background: #f2e9df;
+        padding: 4px 8px;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+      .progress {
+        height: 2px;
+        background: #e8e5dc;
+        margin: 17px 0 27px;
+      }
+      .progress i {
+        display: block;
+        height: 2px;
+        background: var(--accent);
+        width: 0;
+      }
+      .question {
+        font: normal clamp(22px, 3vw, 30px)/1.25 var(--serif);
+        letter-spacing: -0.025em;
+        margin: 0 0 12px;
+        max-width: 760px;
+      }
+      .context {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 18px;
+      }
+      .code {
+        background: #252b27;
+        color: #f5f2e9;
+        padding: 15px 18px;
+        white-space: pre-wrap;
+        overflow: auto;
+        font:
+          13px/1.6 "SFMono-Regular",
+          Consolas,
+          monospace;
+        margin: 18px 0;
+      }
+      .answers {
+        display: grid;
+        gap: 7px;
+        margin: 22px 0 16px;
+      }
+      .answer {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 12px;
+        align-items: start;
+        text-align: left;
+        width: 100%;
+        border: 1px solid var(--line);
+        background: transparent;
+        padding: 11px 13px;
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .answer:hover:not(:disabled) {
+        border-color: #9b9b8d;
+        background: #f8f6ef;
+      }
+      .letter {
+        font-size: 11px;
+        color: var(--accent);
+        font-weight: 800;
+        padding-top: 1px;
+      }
+      .answer.correct {
+        border-color: #8fae96;
+        background: var(--green-bg);
+      }
+      .answer.incorrect {
+        border-color: #c99b91;
+        background: var(--red-bg);
+      }
+      .answer:disabled {
+        cursor: default;
+      }
+      .feedback {
+        display: none;
+        margin-top: 15px;
+        padding: 14px 16px;
+        border-left: 3px solid var(--green);
+        background: var(--green-bg);
+        font-size: 13px;
+      }
+      .feedback.show {
+        display: block;
+      }
+      .feedback.bad {
+        border-color: var(--red);
+        background: var(--red-bg);
+      }
+      .feedback strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .feedback p {
+        margin: 0;
+        color: #424a41;
+      }
+      .hint {
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .hint summary {
+        cursor: pointer;
+        text-decoration: underline;
+        text-decoration-color: #b5b2a7;
+        text-underline-offset: 3px;
+      }
+      .hint p {
+        margin: 8px 0 0;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 27px;
+      }
+      .actions-right {
+        display: flex;
+        gap: 8px;
+      }
+      .btn {
+        border: 1px solid var(--line);
+        padding: 9px 14px;
+        background: transparent;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .btn:hover {
+        border-color: var(--accent);
+        color: var(--accent-dark);
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+      }
+      .btn.primary:hover {
+        background: var(--accent-dark);
+      }
+      .btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      .session-start {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .session-start label {
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .session-start select {
+        min-width: 110px;
+      }
+      .results {
+        display: none;
+        padding: 12px 0;
+      }
+      .results.show {
+        display: block;
+      }
+      .results h3 {
+        font: normal 36px var(--serif);
+        margin: 0 0 8px;
+      }
+      .result-score {
+        font: normal 64px var(--serif);
+        color: var(--accent);
+        line-height: 1.2;
+      }
+      .result-copy {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .review {
+        margin-top: 25px;
+        border-top: 1px solid var(--line);
+      }
+      .review article {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .review article strong {
+        font: normal 18px var(--serif);
+      }
+      .review p {
+        color: var(--muted);
+        margin: 5px 0;
+      }
+      .empty {
+        padding: 50px 0;
+        color: var(--muted);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 35px;
+        padding-top: 15px;
+        color: var(--muted);
+        font-size: 11px;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 800px) {
+        .wrap {
+          padding: 0 20px 40px;
+        }
+        .intro {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 38px 0 28px;
+        }
+        .intro-note {
+          justify-self: start;
+          max-width: 500px;
+        }
+        .workspace {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+        .workspace aside {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          padding: 0 0 20px;
+        }
+        .topic-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .aside-rule,
+        .aside-copy {
+          display: none;
+        }
+        .stats {
+          margin-bottom: 15px;
+        }
+      }
+      @media (max-width: 520px) {
+        .wrap {
+          padding: 0 14px 30px;
+        }
+        .header-right {
+          display: none;
+        }
+        header {
+          height: 62px;
+        }
+        .intro {
+          padding-top: 31px;
+        }
+        h1 {
+          font-size: 45px;
+        }
+        .quiz {
+          padding: 19px 15px;
+        }
+        .stat {
+          min-width: 0;
+          padding-right: 13px;
+          margin-right: 13px;
+        }
+        .stat strong {
+          font-size: 21px;
+        }
+        .toolbar h2 {
+          font-size: 22px;
+        }
+        .actions {
+          align-items: stretch;
+        }
+        .actions-right {
+          flex: 1;
+        }
+        .actions-right .btn {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topline"></div>
+    <div class="wrap">
+      <header>
+        <div class="wordmark">THE PRACTICE ROOM <span>/ AP CSP</span></div>
+        <div class="header-right">
+          Computer Science Principles · Study set 01
+        </div>
+      </header>
+      <section class="intro">
+        <div>
+          <div class="kicker">A focused exam-prep resource</div>
+          <h1>Learn to think<br />like a computer scientist.</h1>
+          <p>
+            One hundred original multiple-choice questions covering the core
+            ideas of AP Computer Science Principles. Work by topic, build a
+            timed-length practice set, and read the reasoning behind every
+            answer.
+          </p>
+        </div>
+        <div class="intro-note">
+          <strong>100 questions</strong>Six content areas. Three levels of
+          challenge. Explanations written to teach the concept, not just reveal
+          the letter.
+        </div>
+      </section>
+      <div class="workspace" id="workspace">
+        <aside>
+          <div class="side-label">Browse the question bank</div>
+          <nav class="topic-list" id="topics"></nav>
+          <hr class="aside-rule" />
+          <div class="side-label">A better way to practice</div>
+          <p class="aside-copy">
+            <strong>Commit before you check.</strong><br />Choose an answer,
+            then read the explanation. If you miss one, try to explain the
+            correct reasoning before moving on.
+          </p>
+        </aside>
+        <main class="main">
+          <div class="toolbar">
+            <h2 id="sectionTitle">All questions</h2>
+            <div class="filters">
+              <select id="difficulty" aria-label="Difficulty">
+                <option value="All">All levels</option>
+                <option>Core</option>
+                <option>Applied</option>
+                <option>Challenge</option></select
+              ><select id="sessionSize" aria-label="Session length">
+                <option value="10">10-question set</option>
+                <option value="20" selected>20-question set</option>
+                <option value="50">50-question set</option>
+                <option value="100">Full 100</option></select
+              ><button class="btn" id="newSet">New set ↻</button>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span>Answered this set</span><strong id="answered">0</strong>
+            </div>
+            <div class="stat">
+              <span>Correct</span><strong id="correct">0</strong>
+            </div>
+            <div class="stat">
+              <span>Accuracy</span><strong id="accuracy">—</strong>
+            </div>
+          </div>
+          <section class="quiz">
+            <div id="questionPanel">
+              <div class="question-top">
+                <span id="position">Question 1 / 20</span
+                ><span class="pill" id="topicPill">ALGORITHMS · CORE</span>
+              </div>
+              <div class="progress"><i id="progress"></i></div>
+              <h3 class="question" id="prompt"></h3>
+              <p class="context" id="context"></p>
+              <pre class="code" id="code" hidden></pre>
+              <div class="answers" id="answers"></div>
+              <div class="feedback" id="feedback" aria-live="polite"></div>
+              <details class="hint">
+                <summary>Show a hint</summary>
+                <p id="hint"></p>
+              </details>
+              <div class="actions">
+                <button class="btn" id="previous">← Previous</button>
+                <div class="actions-right">
+                  <button class="btn" id="skip">Skip</button
+                  ><button class="btn primary" id="next">
+                    Next question →
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="results" id="results">
+              <div class="kicker">Set complete</div>
+              <h3>Review the thinking.</h3>
+              <div class="result-score" id="score">—</div>
+              <p class="result-copy" id="resultCopy"></p>
+              <button class="btn primary" id="reviewAgain">
+                Start another set
+              </button>
+              <div class="review" id="review"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <footer>
+        <span>Original practice questions for learning.</span
+        ><span
+          >Independent resource · Not affiliated with the College Board.</span
+        >
+      </footer>
+    </div>
+    <script>
+      const BANK = [
+        {
+          topic: "Algorithms",
+          level: "Core",
+          prompt: "Which statement best defines an algorithm?",
+          context: "",
+          options: [
+            "A finite sequence of steps for completing a task",
+            "A device that stores files",
+            "A rule that applies only to numbers",
+            "A programming language",
+          ],
+          answer: 0,
+          why: "An algorithm is an ordered set of steps that solves a problem or completes a task.",
+          hint: "Think of a recipe or a set of navigation instructions.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Core",
+          prompt:
+            "A search checks each item in an unsorted list until it finds a target. What is this method called?",
+          context: "",
+          options: [
+            "Binary search",
+            "Linear search",
+            "Selection sort",
+            "Random search",
+          ],
+          answer: 1,
+          why: "Linear search examines items one at a time. It works on unsorted lists but may need to inspect every item.",
+          hint: "The method does not use the order of the list.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Core",
+          prompt:
+            "A linear search examines a list of 64 items. In the worst case, how many items does it inspect?",
+          context: "",
+          options: ["1", "6", "32", "64"],
+          answer: 3,
+          why: "The target could be last or absent, so all 64 items may be checked.",
+          hint: "Consider the target being absent.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Applied",
+          prompt: "Binary search is appropriate under which condition?",
+          context: "",
+          options: [
+            "The list is sorted",
+            "The list contains only text",
+            "The list has fewer than ten items",
+            "The target appears exactly once",
+          ],
+          answer: 0,
+          why: "Binary search relies on sorted order to discard half of the remaining search space after each comparison.",
+          hint: "What property lets the algorithm eliminate half the list?",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Applied",
+          prompt:
+            "A binary search starts with 128 sorted items. After one comparison with the middle item, how many items remain possible at most?",
+          context: "",
+          options: ["128", "64", "32", "127"],
+          answer: 1,
+          why: "The middle comparison eliminates one half of the search space, leaving at most 64 candidates.",
+          hint: "One comparison cuts the candidate range roughly in half.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Applied",
+          prompt: "What is the main idea of a heuristic?",
+          context: "",
+          options: [
+            "A guaranteed optimal solution",
+            "A practical method that may find a good solution quickly",
+            "A method that never uses data",
+            "A program that repeats forever",
+          ],
+          answer: 1,
+          why: "A heuristic uses a practical strategy to find a good or useful solution when finding the exact best solution may be too costly.",
+          hint: "A heuristic trades certainty of optimality for practicality.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Core",
+          prompt: "Which statement about parallel algorithms is true?",
+          context: "",
+          options: [
+            "They divide work so multiple operations can happen at the same time",
+            "They always use less memory",
+            "They require one processor only",
+            "They eliminate the need for algorithms",
+          ],
+          answer: 0,
+          why: "Parallel computing can split work into parts that execute simultaneously, potentially reducing elapsed time when the task can be parallelized.",
+          hint: "Think about doing independent parts of a task at once.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Applied",
+          prompt:
+            "A program sorts values by repeatedly selecting the smallest remaining value and placing it next. Which sort is described?",
+          context: "",
+          options: [
+            "Insertion sort",
+            "Selection sort",
+            "Merge sort",
+            "Bubble sort",
+          ],
+          answer: 1,
+          why: "Selection sort repeatedly finds the smallest value in the unsorted portion and moves it to the next position.",
+          hint: "The key action is selecting the next smallest value.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Applied",
+          prompt: "Why can merge sort be efficient for large lists?",
+          context: "",
+          options: [
+            "It repeatedly divides the list and merges sorted parts",
+            "It checks every possible permutation",
+            "It never compares values",
+            "It works only when values are already sorted",
+          ],
+          answer: 0,
+          why: "Merge sort uses divide and conquer: it sorts smaller sublists and merges them. Its time growth is generally O(n log n).",
+          hint: "Look for the divide-and-conquer strategy.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Challenge",
+          prompt:
+            "Two algorithms solve the same problem. Algorithm A takes about 2n steps; Algorithm B takes about n² steps. For very large n, which is generally more efficient?",
+          context: "",
+          options: [
+            "Algorithm A",
+            "Algorithm B",
+            "They are always equal",
+            "There is not enough information about the growth rates",
+          ],
+          answer: 0,
+          why: "Linear growth (2n) increases much more slowly than quadratic growth (n²) as n becomes large.",
+          hint: "Compare how quickly each expression grows as n increases.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Challenge",
+          prompt:
+            "A problem has no known algorithm that can solve every possible input in a reasonable amount of time. What is a reasonable conclusion?",
+          context: "",
+          options: [
+            "Every input is impossible to solve",
+            "Some instances may be computationally difficult",
+            "Computers cannot solve any part of it",
+            "The problem must be about networking",
+          ],
+          answer: 1,
+          why: "Some problems are computationally difficult: exact solutions may require impractical time for large inputs, even though smaller instances can be solved.",
+          hint: "Distinguish 'difficult at scale' from 'impossible'.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Applied",
+          prompt: "What is a benefit of using a randomized algorithm?",
+          context: "",
+          options: [
+            "It can use random choices to simplify or speed up a solution",
+            "It guarantees the same execution path every time",
+            "It removes all errors",
+            "It never needs input",
+          ],
+          answer: 0,
+          why: "Randomized algorithms use random values as part of their process. They can be efficient or simpler, though outcomes or runtimes may vary.",
+          hint: "The defining feature is a random choice during execution.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Core",
+          prompt:
+            "What is a reasonable way to represent an algorithm before writing code?",
+          context: "",
+          options: [
+            "Pseudocode or a flowchart",
+            "A computer's serial number",
+            "A list of unrelated websites",
+            "A screenshot of the keyboard",
+          ],
+          answer: 0,
+          why: "Pseudocode and flowcharts describe an algorithm's logic without requiring a particular programming language.",
+          hint: "Choose a representation of steps and decisions.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Applied",
+          prompt:
+            "A route planner evaluates several possible routes and chooses the one with the least travel time. What is it doing?",
+          context: "",
+          options: [
+            "Optimizing for a specified criterion",
+            "Encrypting the route",
+            "Compressing the map",
+            "Sampling randomly without a goal",
+          ],
+          answer: 0,
+          why: "An optimization algorithm searches for a solution that best meets a defined objective, such as minimizing travel time.",
+          hint: "Identify the quantity the system is trying to minimize.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Challenge",
+          prompt:
+            "Why might an algorithm that is fast on small inputs become impractical on very large inputs?",
+          context: "",
+          options: [
+            "Its resource use may grow rapidly with input size",
+            "Large inputs always contain errors",
+            "The computer stops recognizing numbers",
+            "Algorithms cannot process more than 100 values",
+          ],
+          answer: 0,
+          why: "An algorithm's time or memory requirements can grow quickly with input size. Growth rate matters when scaling up.",
+          hint: "Consider how the number of operations changes as input size increases.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Applied",
+          prompt:
+            "A program repeats a set of instructions until a condition becomes false. Which control structure is this?",
+          context: "",
+          options: [
+            "Selection",
+            "Iteration",
+            "Sequencing only",
+            "Data abstraction",
+          ],
+          answer: 1,
+          why: "Iteration repeats a block of instructions, usually while or until a condition is met.",
+          hint: "Look for repetition.",
+          code: null,
+        },
+        {
+          topic: "Algorithms",
+          level: "Challenge",
+          prompt:
+            "A procedure solves a task by splitting it into smaller versions of the same task. Which strategy is this?",
+          context: "",
+          options: [
+            "Divide and conquer",
+            "Data encryption",
+            "Linear search",
+            "Lossy compression",
+          ],
+          answer: 0,
+          why: "Divide and conquer breaks a problem into smaller subproblems, solves them, and combines their results when needed.",
+          hint: "The subproblems resemble the original problem.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Core",
+          prompt: "What is the purpose of a variable?",
+          context: "",
+          options: [
+            "To store a value that a program can use",
+            "To guarantee a program has no bugs",
+            "To connect two networks",
+            "To translate every program automatically",
+          ],
+          answer: 0,
+          why: "A variable is a named place to store data that a program can read and sometimes change.",
+          hint: "Think of a labeled container.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Core",
+          prompt: "What is a Boolean value?",
+          context: "",
+          options: [
+            "A whole number",
+            "A true-or-false value",
+            "A sequence of characters",
+            "A decimal number",
+          ],
+          answer: 1,
+          why: "A Boolean represents one of two logical values, commonly true or false.",
+          hint: "It represents a logical condition.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Core",
+          prompt: "Which operator usually represents logical AND?",
+          context: "",
+          options: ["OR", "NOT", "AND", "MOD"],
+          answer: 2,
+          why: "AND is true only when both conditions are true.",
+          hint: "Both conditions must hold.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Applied",
+          prompt: "What is the value of x after this code?",
+          context: "",
+          options: ["3", "5", "7", "9"],
+          answer: 2,
+          why: "The assignment starts x at 3, then adds 4, producing 7.",
+          hint: "Follow the assignment in order.",
+          code: "x ← 3\nx ← x + 4",
+        },
+        {
+          topic: "Programming",
+          level: "Applied",
+          prompt: "What is displayed?",
+          context: "",
+          options: ["Hello", "Goodbye", "HelloGoodbye", "Nothing"],
+          answer: 0,
+          why: "The condition is true, so the first branch runs and displays Hello.",
+          hint: "Evaluate the condition before choosing the branch.",
+          code: 'IF (8 > 3)\n{\n  DISPLAY("Hello")\n}\nELSE\n{\n  DISPLAY("Goodbye")\n}',
+        },
+        {
+          topic: "Programming",
+          level: "Applied",
+          prompt:
+            "A loop runs while count < 4, starting with count = 1 and adding 1 each time. How many times does the loop body run?",
+          context: "",
+          options: ["2", "3", "4", "5"],
+          answer: 1,
+          why: "The body runs for count values 1, 2, and 3. When count becomes 4, the condition is false.",
+          hint: "List the values that satisfy the condition.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Core",
+          prompt: "What is a parameter in a procedure?",
+          context: "",
+          options: [
+            "A value supplied to a procedure for it to use",
+            "The computer running the procedure",
+            "The final line of every program",
+            "A type of network cable",
+          ],
+          answer: 0,
+          why: "A parameter is a named input that lets a procedure work with different values when it is called.",
+          hint: "It is an input to a procedure.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Applied",
+          prompt:
+            "A procedure returns the square of its input. What does square(6) return?",
+          context: "",
+          options: ["12", "18", "30", "36"],
+          answer: 3,
+          why: "Squaring means multiplying a number by itself: 6 × 6 = 36.",
+          hint: "Multiply the input by itself.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Applied",
+          prompt: "What is the value of result?",
+          context: "",
+          options: ["8", "10", "12", "14"],
+          answer: 2,
+          why: "The loop adds 3 twice to the starting value 6, resulting in 12.",
+          hint: "Count the number of repetitions.",
+          code: "result ← 6\nREPEAT 2 TIMES\n{\n  result ← result + 3\n}",
+        },
+        {
+          topic: "Programming",
+          level: "Challenge",
+          prompt:
+            "A list has indexes 1 through 5 in a language that starts list indexing at 1. What is the third item accessed by?",
+          context: "",
+          options: ["items[0]", "items[2]", "items[3]", "items[5]"],
+          answer: 2,
+          why: "With one-based indexing, the third item is at index 3.",
+          hint: "This question specifies that indexing begins at 1.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Core",
+          prompt: "What is debugging?",
+          context: "",
+          options: [
+            "Finding and correcting errors in a program",
+            "Making a program look colorful",
+            "Compressing a file",
+            "Sending data across a network",
+          ],
+          answer: 0,
+          why: "Debugging is the process of identifying, understanding, and fixing errors in software.",
+          hint: "Think about what a programmer does when code behaves incorrectly.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Applied",
+          prompt:
+            "A program works for positive numbers but fails for zero. Which testing approach would most likely reveal this issue?",
+          context: "",
+          options: [
+            "Test only the largest input",
+            "Test boundary and special-case inputs",
+            "Avoid testing unusual values",
+            "Change the program's font",
+          ],
+          answer: 1,
+          why: "Boundary and special-case testing checks inputs such as zero, minimums, maximums, and empty values where assumptions often fail.",
+          hint: "Zero is a special or boundary case.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Applied",
+          prompt:
+            "Why use a procedure instead of copying the same code many times?",
+          context: "",
+          options: [
+            "It can reduce repetition and make code easier to maintain",
+            "It makes all programs run without input",
+            "It prevents the use of variables",
+            "It guarantees the code is shorter in every case",
+          ],
+          answer: 0,
+          why: "Procedures support modularity and reuse. Fixing one procedure can update behavior wherever it is called.",
+          hint: "Think about reusing one named block of instructions.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Challenge",
+          prompt:
+            "A program has a variable declared inside a procedure. Where can that local variable generally be accessed?",
+          context: "",
+          options: [
+            "Anywhere in every program",
+            "Only within its scope",
+            "Only by the operating system",
+            "Only after the program ends",
+          ],
+          answer: 1,
+          why: "A local variable is generally accessible only within the block or procedure where it is declared. This is an example of scope.",
+          hint: "The word local is a clue.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Applied",
+          prompt: "What is the result of 17 MOD 5?",
+          context: "",
+          options: ["2", "3", "5", "12"],
+          answer: 0,
+          why: "MOD gives the remainder after division. 17 divided by 5 leaves a remainder of 2.",
+          hint: "How many are left after making groups of five?",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Challenge",
+          prompt:
+            "A list procedure changes the third element from 9 to 4. Which concept is demonstrated?",
+          context: "",
+          options: [
+            "Mutation of a list",
+            "Encryption",
+            "Lossless compression",
+            "Network routing",
+          ],
+          answer: 0,
+          why: "Mutation means changing the contents of a data structure, such as replacing an element in a list.",
+          hint: "The list itself is being changed.",
+          code: null,
+        },
+        {
+          topic: "Programming",
+          level: "Challenge",
+          prompt:
+            "A program's output depends on the order of two statements. What should a trace table help a student do?",
+          context: "",
+          options: [
+            "Track variable values and execution step by step",
+            "Convert source code to a network address",
+            "Prove the program is secure",
+            "Choose a color palette",
+          ],
+          answer: 0,
+          why: "A trace table records variable values as statements execute, helping identify how a program reaches its output.",
+          hint: "A trace follows execution over time.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Core",
+          prompt: "What is data?",
+          context: "",
+          options: [
+            "Recorded facts or values that can be processed",
+            "Only numbers in a spreadsheet",
+            "A type of computer monitor",
+            "Instructions that must be written in Python",
+          ],
+          answer: 0,
+          why: "Data can include numbers, text, images, audio, and other recorded representations that can be processed.",
+          hint: "Data is broader than just numbers.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Core",
+          prompt: "What is metadata?",
+          context: "",
+          options: [
+            "Information describing other data",
+            "A computer's power supply",
+            "A program's final answer",
+            "A type of keyboard",
+          ],
+          answer: 0,
+          why: "Metadata describes data, such as the date a photo was taken, file size, author, or format.",
+          hint: "It is information about information.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Applied",
+          prompt:
+            "A dataset has values 2, 4, 4, 5, and 30. Which measure is most affected by 30?",
+          context: "",
+          options: ["Median", "Mean", "Mode", "Minimum"],
+          answer: 1,
+          why: "The mean uses every value in the sum, so a very large outlier pulls it upward. The median is more resistant to outliers.",
+          hint: "Which measure includes every value in the arithmetic total?",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Core",
+          prompt:
+            "Which data type is best suited to represent whether a light is on or off?",
+          context: "",
+          options: ["Boolean", "String", "Image", "Floating-point"],
+          answer: 0,
+          why: "A Boolean represents two states, such as true/false or on/off.",
+          hint: "Two possible states.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Applied",
+          prompt:
+            "A researcher collects survey responses only from students in the chess club to estimate the whole school's favorite sport. What is the main problem?",
+          context: "",
+          options: [
+            "The sample may be biased and unrepresentative",
+            "The sample is automatically too large",
+            "The survey uses metadata",
+            "The answers cannot be stored digitally",
+          ],
+          answer: 0,
+          why: "A sample drawn only from chess club members may not represent the whole school. Sampling bias can distort conclusions.",
+          hint: "Who was included—and who was left out?",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Applied",
+          prompt: "Why can data visualization be useful?",
+          context: "",
+          options: [
+            "It can reveal patterns and comparisons more clearly",
+            "It guarantees that the data is accurate",
+            "It removes bias from data collection",
+            "It replaces the need to interpret results",
+          ],
+          answer: 0,
+          why: "Charts and graphs can make patterns, trends, and comparisons easier to see, but they do not guarantee that the underlying data is accurate.",
+          hint: "Visualization helps people see relationships.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Challenge",
+          prompt:
+            "A graph's vertical axis starts at 95 instead of 0, making small differences look dramatic. What issue does this illustrate?",
+          context: "",
+          options: [
+            "A potentially misleading scale",
+            "Data encryption",
+            "A representative sample",
+            "Lossless compression",
+          ],
+          answer: 0,
+          why: "Truncated or unusual axes can exaggerate differences. Graph scales should be examined before interpreting a visualization.",
+          hint: "Look closely at the axis scale.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Core",
+          prompt: "Which is an example of a categorical value?",
+          context: "",
+          options: ["Blue", "18.7", "42", "3.14159"],
+          answer: 0,
+          why: "Blue is a category or label rather than a measured numeric quantity.",
+          hint: "Which option names a group or label?",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Applied",
+          prompt:
+            "A file is compressed losslessly. What is true after decompression?",
+          context: "",
+          options: [
+            "The original data can be reconstructed exactly",
+            "Some details are permanently discarded",
+            "The file becomes encrypted",
+            "The file can no longer be copied",
+          ],
+          answer: 0,
+          why: "Lossless compression reduces file size while preserving enough information to reconstruct the original data exactly.",
+          hint: "Lossless means no information is lost.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Applied",
+          prompt: "Which is an example of lossy compression?",
+          context: "",
+          options: [
+            "A JPEG image that discards some visual information",
+            "A ZIP archive that restores every original byte",
+            "A plain-text file with no compression",
+            "A copied spreadsheet",
+          ],
+          answer: 0,
+          why: "Lossy compression reduces file size by discarding some information, often in ways intended to be less noticeable to people.",
+          hint: "The compressed version is not identical to the original.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Challenge",
+          prompt:
+            "Why might two datasets about the same topic lead to different conclusions?",
+          context: "",
+          options: [
+            "They may use different collection methods, samples, or definitions",
+            "One dataset must be fake",
+            "Data cannot be compared",
+            "Computers change numbers randomly",
+          ],
+          answer: 0,
+          why: "Differences in sampling, measurement, definitions, and collection methods can affect results and conclusions.",
+          hint: "Consider how and from whom the data was collected.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Core",
+          prompt: "What does a spreadsheet formula typically do?",
+          context: "",
+          options: [
+            "Calculates a value using cell contents",
+            "Changes the physical size of the screen",
+            "Routes packets across networks",
+            "Encrypts the entire computer",
+          ],
+          answer: 0,
+          why: "A spreadsheet formula performs a calculation or operation using values, often referenced by cell addresses.",
+          hint: "Think of a formula as an instruction to calculate.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Applied",
+          prompt: "A data set has 12, 14, 14, 16, and 24. What is the median?",
+          context: "",
+          options: ["12", "14", "16", "24"],
+          answer: 1,
+          why: "The values are already ordered. The middle, third value is 14.",
+          hint: "For five ordered values, select the third.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Challenge",
+          prompt:
+            "A model is trained on incomplete records that omit many rural communities. What is a likely risk?",
+          context: "",
+          options: [
+            "Predictions may be less accurate for underrepresented communities",
+            "The model will automatically correct the missing data",
+            "The dataset becomes encrypted",
+            "The model cannot make any predictions",
+          ],
+          answer: 0,
+          why: "A model may perform poorly for groups or settings that are underrepresented in its training data. Data coverage matters.",
+          hint: "Ask who is missing from the training data.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Applied",
+          prompt:
+            "What is a benefit of making a dataset available in a standard, machine-readable format?",
+          context: "",
+          options: [
+            "Different tools can process and analyze it more easily",
+            "It becomes impossible to misuse",
+            "It no longer needs documentation",
+            "It guarantees every entry is correct",
+          ],
+          answer: 0,
+          why: "Standard machine-readable formats make data easier to import, process, compare, and reuse across tools.",
+          hint: "Think about compatibility between software.",
+          code: null,
+        },
+        {
+          topic: "Data",
+          level: "Challenge",
+          prompt:
+            "A chart shows correlation between ice cream sales and sunburn cases. What can be concluded from correlation alone?",
+          context: "",
+          options: [
+            "The variables are associated, but one is not proven to cause the other",
+            "Ice cream sales cause sunburn",
+            "Sunburn causes ice cream sales",
+            "There is no relationship",
+          ],
+          answer: 0,
+          why: "Correlation indicates an association. A third factor, such as hot sunny weather, may influence both variables; correlation alone does not establish causation.",
+          hint: "Consider a third variable that could affect both.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Core",
+          prompt: "What is the internet?",
+          context: "",
+          options: [
+            "A global network of interconnected networks",
+            "A single website",
+            "A program installed on every phone",
+            "A private network owned by one school",
+          ],
+          answer: 0,
+          why: "The internet is a global system of interconnected networks that communicate using shared protocols.",
+          hint: "It connects many networks, not just one.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Core",
+          prompt: "What does a router do?",
+          context: "",
+          options: [
+            "Forwards data packets between networks",
+            "Writes website articles",
+            "Stores every password",
+            "Displays images on a screen",
+          ],
+          answer: 0,
+          why: "Routers forward packets between networks toward their destinations.",
+          hint: "Think of a traffic director for network data.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Core",
+          prompt: "What is a packet?",
+          context: "",
+          options: [
+            "A small unit of data sent across a network",
+            "A computer's battery",
+            "A type of display",
+            "A website's domain name",
+          ],
+          answer: 0,
+          why: "Network data is divided into packets that carry pieces of a message along with addressing and control information.",
+          hint: "A message is split into smaller pieces.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Applied",
+          prompt: "Why is redundancy important to the internet?",
+          context: "",
+          options: [
+            "Alternate paths can help data travel when one path fails",
+            "It makes all data secret",
+            "It removes the need for routers",
+            "It forces every packet to follow one route",
+          ],
+          answer: 0,
+          why: "Multiple paths and network connections can help communication continue when a link or device becomes unavailable.",
+          hint: "What happens if one route is blocked?",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Core",
+          prompt: "What does DNS do?",
+          context: "",
+          options: [
+            "Helps translate domain names into IP addresses",
+            "Encrypts every email",
+            "Checks whether a website is popular",
+            "Compresses video files",
+          ],
+          answer: 0,
+          why: "DNS maps human-readable domain names to IP addresses used to locate resources on networks.",
+          hint: "It connects names people type with numerical network addresses.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Applied",
+          prompt: "What is one reason the internet uses protocols?",
+          context: "",
+          options: [
+            "They establish shared rules for communication",
+            "They make all devices identical",
+            "They prevent every cyberattack",
+            "They guarantee that all data arrives instantly",
+          ],
+          answer: 0,
+          why: "Protocols define shared conventions for formatting, sending, receiving, and interpreting data so different systems can communicate.",
+          hint: "Think of shared rules that allow different devices to work together.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Applied",
+          prompt: "What is the role of an IP address?",
+          context: "",
+          options: [
+            "It identifies a device or network interface for communication",
+            "It is the text of a website",
+            "It is a user's password",
+            "It measures a computer's speed",
+          ],
+          answer: 0,
+          why: "An IP address provides an address used to route data to a device or network interface.",
+          hint: "It functions like a network address.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Challenge",
+          prompt:
+            "Why can packet switching make network communication more resilient?",
+          context: "",
+          options: [
+            "Packets can travel along different available routes",
+            "Every packet must use a dedicated cable",
+            "It prevents packets from being delayed",
+            "It eliminates the need for addressing",
+          ],
+          answer: 0,
+          why: "Packet switching allows packets to be routed independently. If conditions change, different packets may take different paths.",
+          hint: "Packets do not necessarily all follow one fixed route.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Core",
+          prompt: "What is bandwidth?",
+          context: "",
+          options: [
+            "The amount of data that can be transmitted per unit of time",
+            "The physical width of a laptop",
+            "The number of websites on a server",
+            "The time needed to type a password",
+          ],
+          answer: 0,
+          why: "Bandwidth describes a connection's data-carrying capacity, commonly measured in bits per second.",
+          hint: "Think capacity per second.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Applied",
+          prompt:
+            "A video call freezes when many devices share a limited connection. Which factor is a likely contributor?",
+          context: "",
+          options: [
+            "Network congestion",
+            "Metadata",
+            "A Boolean value",
+            "A variable's scope",
+          ],
+          answer: 0,
+          why: "When network demand approaches or exceeds available capacity, congestion can delay or disrupt data delivery.",
+          hint: "Many devices are competing for limited network capacity.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Applied",
+          prompt:
+            "What does an HTTP response code in the 404 range generally indicate?",
+          context: "",
+          options: [
+            "The requested resource was not found",
+            "The computer has no processor",
+            "The connection is always encrypted",
+            "The domain name has been invented",
+          ],
+          answer: 0,
+          why: "HTTP 404 means the server could not find the requested resource. It does not necessarily mean the entire website is unavailable.",
+          hint: "This is a common web status code for a missing page.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Challenge",
+          prompt:
+            "Why is open architecture important to the internet's growth?",
+          context: "",
+          options: [
+            "Shared standards allow independently built networks and devices to interoperate",
+            "It requires every network to be owned by one company",
+            "It prevents new devices from connecting",
+            "It limits communication to one country",
+          ],
+          answer: 0,
+          why: "Open standards and protocols allow different organizations to build compatible technologies, supporting innovation and growth.",
+          hint: "Interoperability is the key idea.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Core",
+          prompt: "Which statement about the World Wide Web is accurate?",
+          context: "",
+          options: [
+            "It is a service that operates over the internet",
+            "It is the same thing as every part of the internet",
+            "It is a physical cable system",
+            "It is a single computer",
+          ],
+          answer: 0,
+          why: "The Web is one service that uses the internet, including websites and linked resources. The internet also supports other services.",
+          hint: "The Web uses the internet; it is not the whole internet.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Applied",
+          prompt: "What is latency?",
+          context: "",
+          options: [
+            "The delay before data begins to arrive or a response is received",
+            "The total storage capacity of a hard drive",
+            "The number of characters in a URL",
+            "The brightness of a screen",
+          ],
+          answer: 0,
+          why: "Latency is the time delay in communication. High latency can make interactive applications feel slow even when bandwidth is high.",
+          hint: "Think delay, not capacity.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Challenge",
+          prompt: "A network is decentralized. What does this generally mean?",
+          context: "",
+          options: [
+            "No single central point controls every part of the network",
+            "Every device has the same owner",
+            "All communication passes through one server",
+            "The network cannot fail",
+          ],
+          answer: 0,
+          why: "A decentralized system distributes control or functions across multiple nodes rather than relying on one central authority or component.",
+          hint: "Contrast it with a single central hub.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Applied",
+          prompt: "Why might a website use HTTPS rather than HTTP?",
+          context: "",
+          options: [
+            "HTTPS protects communication using encryption and authentication mechanisms",
+            "HTTPS guarantees the website is honest",
+            "HTTPS makes pages impossible to copy",
+            "HTTPS prevents all tracking",
+          ],
+          answer: 0,
+          why: "HTTPS uses TLS to help protect data in transit and authenticate the server. It does not guarantee that a site's content or intentions are trustworthy.",
+          hint: "It protects the connection, not necessarily the site's honesty.",
+          code: null,
+        },
+        {
+          topic: "Internet and Networks",
+          level: "Challenge",
+          prompt:
+            "If a packet is lost in transit, what may a reliable transport protocol do?",
+          context: "",
+          options: [
+            "Arrange for missing data to be retransmitted",
+            "Delete the destination website",
+            "Change the user's screen resolution",
+            "Turn the packet into an image",
+          ],
+          answer: 0,
+          why: "Protocols such as TCP use acknowledgments and retransmission to provide reliable, ordered delivery of data.",
+          hint: "Think about how a sender can detect missing information.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Core",
+          prompt: "What is phishing?",
+          context: "",
+          options: [
+            "A deceptive attempt to obtain sensitive information",
+            "A method of compressing images",
+            "A way to improve Wi-Fi range",
+            "A type of spreadsheet formula",
+          ],
+          answer: 0,
+          why: "Phishing uses deceptive messages or sites to trick people into revealing information or taking unsafe actions.",
+          hint: "Look for deception designed to get information.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Core",
+          prompt: "Which password practice is generally strongest?",
+          context: "",
+          options: [
+            "Use a long, unique password for each account",
+            "Reuse one short password everywhere",
+            "Use your first name and birth year",
+            "Share passwords with classmates",
+          ],
+          answer: 0,
+          why: "Long, unique passwords reduce the risk that one compromised account exposes others. A password manager can help manage them.",
+          hint: "Uniqueness matters as well as length.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Applied",
+          prompt: "What is multi-factor authentication?",
+          context: "",
+          options: [
+            "Using two or more different types of evidence to verify identity",
+            "Using the same password twice",
+            "Changing a username every day",
+            "Logging in from two browser tabs",
+          ],
+          answer: 0,
+          why: "MFA combines different factor types, such as something you know and something you have, to make account access harder for an attacker.",
+          hint: "Different kinds of proof are required.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Core",
+          prompt: "What is encryption intended to protect?",
+          context: "",
+          options: [
+            "Confidentiality of information",
+            "The physical screen from scratches",
+            "A program from all bugs",
+            "A device from power failure",
+          ],
+          answer: 0,
+          why: "Encryption transforms readable data into ciphertext so that someone without the appropriate key cannot readily understand it.",
+          hint: "It protects the content from unauthorized reading.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Applied",
+          prompt:
+            "A public Wi-Fi network is available in a café. Which action is the safest?",
+          context: "",
+          options: [
+            "Avoid sensitive activity on untrusted networks unless using secure, verified connections",
+            "Turn off all device updates permanently",
+            "Share your password with the network owner",
+            "Assume every network named 'Free Wi-Fi' is safe",
+          ],
+          answer: 0,
+          why: "Public networks can be untrusted. Use HTTPS, keep software updated, and avoid entering sensitive information into suspicious pages or connections.",
+          hint: "Treat unknown networks cautiously.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Applied",
+          prompt: "What is malware?",
+          context: "",
+          options: [
+            "Software designed to harm, disrupt, or gain unauthorized access",
+            "Any software that has a user interface",
+            "A tool that organizes photos",
+            "A type of network cable",
+          ],
+          answer: 0,
+          why: "Malware is malicious software, including viruses, worms, ransomware, and spyware.",
+          hint: "The key is malicious intent.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Challenge",
+          prompt: "What is a denial-of-service attack intended to do?",
+          context: "",
+          options: [
+            "Make a service unavailable by overwhelming or disrupting it",
+            "Improve a server's response time",
+            "Encrypt a user's personal files for privacy",
+            "Create a stronger password",
+          ],
+          answer: 0,
+          why: "A denial-of-service attack attempts to disrupt availability, often by overwhelming a service with traffic or requests.",
+          hint: "Which part of security—availability, integrity, or confidentiality—is targeted?",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Core",
+          prompt: "What does software patching do?",
+          context: "",
+          options: [
+            "Fixes known problems and may address security vulnerabilities",
+            "Deletes all user accounts",
+            "Guarantees no future attacks",
+            "Converts a laptop into a router",
+          ],
+          answer: 0,
+          why: "Patches update software to correct bugs, improve functionality, and address known security weaknesses.",
+          hint: "Patches are updates that fix problems.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Applied",
+          prompt: "Why should users be cautious about unexpected attachments?",
+          context: "",
+          options: [
+            "Attachments can contain malicious files or links",
+            "Attachments always slow the internet",
+            "They automatically erase backups",
+            "They make passwords public",
+          ],
+          answer: 0,
+          why: "Unexpected attachments can deliver malware or direct users to harmful sites. Verify the sender and context before opening them.",
+          hint: "An attachment can be a delivery method for malware.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Challenge",
+          prompt: "Which statement best describes a vulnerability?",
+          context: "",
+          options: [
+            "A weakness that could be exploited",
+            "A successful software update",
+            "A strong encryption key",
+            "A backup copy of a file",
+          ],
+          answer: 0,
+          why: "A vulnerability is a weakness in software, hardware, configuration, or process that could be exploited to compromise a system.",
+          hint: "It is a weakness, not necessarily an attack itself.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Applied",
+          prompt: "What is the purpose of a backup?",
+          context: "",
+          options: [
+            "To restore data after loss, damage, or ransomware",
+            "To make every password public",
+            "To stop all spam",
+            "To increase screen brightness",
+          ],
+          answer: 0,
+          why: "Backups provide copies of data that can be restored after accidental deletion, hardware failure, or some cyber incidents.",
+          hint: "Think recovery after data loss.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Core",
+          prompt: "What is authentication?",
+          context: "",
+          options: [
+            "Verifying a user's claimed identity",
+            "Deciding what files a user may edit",
+            "Compressing a document",
+            "Deleting duplicate data",
+          ],
+          answer: 0,
+          why: "Authentication checks who a user or system claims to be. Authorization determines what an authenticated user is allowed to do.",
+          hint: "Separate identity checking from permission checking.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Challenge",
+          prompt: "What is social engineering?",
+          context: "",
+          options: [
+            "Manipulating people into revealing information or taking an unsafe action",
+            "A method of sorting numbers",
+            "A way to route packets",
+            "A process for compressing audio",
+          ],
+          answer: 0,
+          why: "Social engineering exploits human trust, urgency, or curiosity rather than relying only on technical weaknesses.",
+          hint: "The target is often a person's decision-making.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Applied",
+          prompt: "Why is least privilege a useful security principle?",
+          context: "",
+          options: [
+            "Users and programs receive only the access needed for their tasks",
+            "Everyone receives administrator access",
+            "Passwords are removed",
+            "Data is stored without permissions",
+          ],
+          answer: 0,
+          why: "Least privilege limits the damage that can occur if an account or program is compromised by restricting unnecessary access.",
+          hint: "Give only the permissions required.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Challenge",
+          prompt:
+            "A company stores customer data indefinitely even when it is no longer needed. Which privacy principle is most relevant?",
+          context: "",
+          options: [
+            "Data minimization and retention limits",
+            "Packet switching",
+            "Binary search",
+            "Parallel processing",
+          ],
+          answer: 0,
+          why: "Data minimization and retention limits encourage collecting only what is needed and not keeping personal data longer than justified.",
+          hint: "Ask whether the organization still needs the data.",
+          code: null,
+        },
+        {
+          topic: "Cybersecurity",
+          level: "Applied",
+          prompt: "What does a digital signature help provide?",
+          context: "",
+          options: [
+            "Evidence of message authenticity and integrity",
+            "A guarantee that a message is true",
+            "A way to hide the sender from everyone",
+            "A method to increase bandwidth",
+          ],
+          answer: 0,
+          why: "Digital signatures use cryptographic techniques to help verify who signed data and whether it has been altered. They do not prove the content is truthful.",
+          hint: "It helps verify source and detect changes.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Core",
+          prompt: "Which is a positive impact of computing?",
+          context: "",
+          options: [
+            "Remote collaboration across distance",
+            "Automatic elimination of inequality",
+            "Guaranteed accuracy of online information",
+            "Removal of all privacy concerns",
+          ],
+          answer: 0,
+          why: "Computing enables people to collaborate across distance, though access and other social issues remain important.",
+          hint: "Choose a realistic benefit, not an absolute promise.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Core",
+          prompt: "What is the digital divide?",
+          context: "",
+          options: [
+            "Unequal access to digital devices, internet, or skills",
+            "The difference between two programming languages",
+            "A gap between two computer chips",
+            "A method for dividing a list",
+          ],
+          answer: 0,
+          why: "The digital divide refers to inequalities in access to technology, connectivity, and the skills needed to use them.",
+          hint: "It concerns unequal access and opportunity.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Applied",
+          prompt:
+            "An automated system rejects applicants more often from one group. What should its developers investigate?",
+          context: "",
+          options: [
+            "Whether data or design choices create unfair bias",
+            "Whether the screen uses enough colors",
+            "Whether the program has a short name",
+            "Whether the server is in the same room",
+          ],
+          answer: 0,
+          why: "Developers should examine training data, features, evaluation methods, and outcomes across groups to identify possible unfair bias.",
+          hint: "Focus on unequal outcomes and their causes.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Core",
+          prompt: "Why is accessibility important in software design?",
+          context: "",
+          options: [
+            "It helps people with different abilities use the technology",
+            "It guarantees that software has no errors",
+            "It removes the need for testing",
+            "It is relevant only to games",
+          ],
+          answer: 0,
+          why: "Accessible design supports people with disabilities and can improve usability for many others through captions, keyboard support, contrast, and assistive technology compatibility.",
+          hint: "Think about who might otherwise be excluded.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Applied",
+          prompt:
+            "A location app collects precise location data even when its main feature does not need it. What concern does this raise?",
+          context: "",
+          options: [
+            "Privacy and unnecessary data collection",
+            "Sorting efficiency",
+            "Image compression",
+            "Network bandwidth",
+          ],
+          answer: 0,
+          why: "Collecting more personal data than necessary increases privacy risks. Good design limits collection to what is needed and explains its use.",
+          hint: "Does the app need this data to provide its service?",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Challenge",
+          prompt: "Why can an online post be difficult to fully remove?",
+          context: "",
+          options: [
+            "Others may have copied, saved, or redistributed it",
+            "The internet has no storage",
+            "All websites use the same database",
+            "Deleting a post always deletes every backup",
+          ],
+          answer: 0,
+          why: "Copies, screenshots, caches, and reposts may persist even after the original post is removed.",
+          hint: "Consider how quickly digital content can be copied.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Applied",
+          prompt:
+            "A city uses traffic sensors to adjust signal timing. What is a potential societal benefit?",
+          context: "",
+          options: [
+            "Traffic flow may improve using current data",
+            "Traffic accidents become impossible",
+            "Every driver has equal access to a car",
+            "The city no longer needs public transit",
+          ],
+          answer: 0,
+          why: "Sensor data can help adjust traffic signals and potentially reduce congestion, although results depend on system design and conditions.",
+          hint: "Choose a possible benefit without claiming perfection.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Core",
+          prompt: "What is intellectual property?",
+          context: "",
+          options: [
+            "Creations of the mind that may be protected by law",
+            "Any file stored on a computer",
+            "A computer's physical parts",
+            "A public Wi-Fi password",
+          ],
+          answer: 0,
+          why: "Intellectual property includes creations such as inventions, writing, music, and designs that may receive legal protections.",
+          hint: "Think of ownership rights in creative or inventive work.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Applied",
+          prompt:
+            "Why should a developer consider the environmental impact of computing devices?",
+          context: "",
+          options: [
+            "Manufacturing, energy use, and electronic waste have environmental costs",
+            "Devices use no natural resources",
+            "Software has no connection to energy use",
+            "Recycling always eliminates all environmental effects",
+          ],
+          answer: 0,
+          why: "Devices require materials and energy to manufacture and operate, and discarded electronics can create waste. Design and disposal choices matter.",
+          hint: "Consider a device's full life cycle.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Challenge",
+          prompt:
+            "A recommendation system repeatedly shows a user similar viewpoints. What is one possible concern?",
+          context: "",
+          options: [
+            "It may narrow exposure to different perspectives",
+            "It guarantees the user sees verified facts",
+            "It removes all personalization",
+            "It makes internet access private",
+          ],
+          answer: 0,
+          why: "Personalized recommendations can reinforce existing interests or beliefs and may reduce exposure to diverse perspectives, depending on system design and use.",
+          hint: "Think about what happens when recommendations optimize for similarity.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Applied",
+          prompt:
+            "What is one risk of relying on an automated decision system without human review?",
+          context: "",
+          options: [
+            "Errors or unfair outcomes may go unnoticed",
+            "The system will always be slower",
+            "The system cannot process data",
+            "The system automatically becomes transparent",
+          ],
+          answer: 0,
+          why: "Automated systems can make mistakes or produce biased outcomes. Appropriate oversight, evaluation, and appeal processes can help identify problems.",
+          hint: "Automation does not guarantee correctness.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Core",
+          prompt: "What does copyright generally protect?",
+          context: "",
+          options: [
+            "Original creative expression fixed in a tangible form",
+            "Every idea someone has ever thought of",
+            "All facts and mathematical truths",
+            "Any computer connected to the internet",
+          ],
+          answer: 0,
+          why: "Copyright generally protects original expression, such as written works, music, and artwork, rather than ideas or facts themselves.",
+          hint: "Distinguish an idea from the way it is expressed.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Challenge",
+          prompt:
+            "A company changes its privacy policy after collecting user data. Why is clear notice important?",
+          context: "",
+          options: [
+            "People should understand how their information is used and shared",
+            "It makes data automatically anonymous",
+            "It removes all legal responsibilities",
+            "It prevents every security breach",
+          ],
+          answer: 0,
+          why: "Clear notice supports informed decisions and transparency about collection, use, retention, and sharing of personal information.",
+          hint: "Users need to know what happens to their data.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Applied",
+          prompt:
+            "A school provides captioning for recorded lessons. Which impact is most directly supported?",
+          context: "",
+          options: [
+            "Improved access for students who are deaf or hard of hearing, and others who benefit from captions",
+            "Guaranteed higher grades for every student",
+            "Elimination of the need for teachers",
+            "Prevention of all misinformation",
+          ],
+          answer: 0,
+          why: "Captions make spoken content available in text and can support deaf or hard-of-hearing learners, language learners, and people studying in noisy environments.",
+          hint: "Which barrier does captioning help remove?",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Challenge",
+          prompt:
+            "Why is it important to evaluate an AI system using data different from its training data?",
+          context: "",
+          options: [
+            "To test how well it generalizes to unfamiliar examples",
+            "To guarantee it will never make mistakes",
+            "To make the training data larger",
+            "To remove the need for documentation",
+          ],
+          answer: 0,
+          why: "Testing on separate data helps estimate performance on examples the system did not learn from directly and can reveal overfitting.",
+          hint: "The test should not simply repeat the training examples.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Applied",
+          prompt: "What is crowdsourcing?",
+          context: "",
+          options: [
+            "Gathering contributions or information from a large group of people",
+            "Sending every task to one computer",
+            "Encrypting a database",
+            "Sorting a list by size",
+          ],
+          answer: 0,
+          why: "Crowdsourcing obtains ideas, work, or data from a broad group, often through an online platform.",
+          hint: "Many people contribute to a shared effort.",
+          code: null,
+        },
+        {
+          topic: "Computing Impacts",
+          level: "Challenge",
+          prompt:
+            "A facial recognition system has higher error rates for some demographic groups. What is the most responsible next step?",
+          context: "",
+          options: [
+            "Investigate performance differences, data quality, and deployment impacts before relying on it",
+            "Ignore the difference if the average accuracy is high",
+            "Assume the system is fair because it is automated",
+            "Remove all testing",
+          ],
+          answer: 0,
+          why: "Disaggregated evaluation can reveal unequal performance. Developers and deployers should investigate causes and consider whether use is appropriate and fair.",
+          hint: "Average accuracy can hide group-level differences.",
+          code: null,
+        },
+      ];
+      // Assign a unique, stable ID to each question so answers are tracked independently.
+      BANK.forEach((q, i) => {
+        q.id = i;
+      });
+      const $ = (id) => document.getElementById(id);
+      const topics = [
+        "All",
+        "Algorithms",
+        "Programming",
+        "Data",
+        "Internet and Networks",
+        "Cybersecurity",
+        "Computing Impacts",
+      ];
+      let selectedTopic = "All",
+        set = [],
+        position = 0,
+        answers = {};
+      function filteredBank() {
+        const d = $("difficulty").value;
+        return BANK.filter(
+          (q) =>
+            (selectedTopic === "All" || q.topic === selectedTopic) &&
+            (d === "All" || q.level === d),
+        );
+      }
+      function shuffled(arr) {
+        let a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          let j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function buildSet() {
+        let pool = filteredBank();
+        let n = Math.min(Number($("sessionSize").value), pool.length);
+        set = shuffled(pool).slice(0, n);
+        position = 0;
+        answers = {};
+        $("results").classList.remove("show");
+        $("questionPanel").style.display = "block";
+        render();
+      }
+      function renderTopics() {
+        $("topics").innerHTML = topics
+          .map((t) => {
+            let n =
+              t === "All"
+                ? BANK.length
+                : BANK.filter((q) => q.topic === t).length;
+            return `<button class="topic ${t === selectedTopic ? "active" : ""}" data-topic="${t}"><span>${t === "All" ? "All topics" : t}</span><small>${n}</small></button>`;
+          })
+          .join("");
+        document.querySelectorAll("[data-topic]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              selectedTopic = b.dataset.topic;
+              renderTopics();
+              buildSet();
+            }),
+        );
+      }
+      function updateStats() {
+        let done = set.filter((q) => answers[q.id] !== undefined),
+          right = done.filter((q) => answers[q.id] === q.answer).length;
+        $("answered").textContent = done.length;
+        $("correct").textContent = right;
+        $("accuracy").textContent = done.length
+          ? Math.round((right / done.length) * 100) + "%"
+          : "—";
+      }
+      function render() {
+        if (!set.length) {
+          $("questionPanel").innerHTML =
+            '<div class="empty">No questions match these filters. Choose another topic or level.</div>';
+          updateStats();
+          return;
+        }
+        if (position >= set.length) {
+          finish();
+          return;
+        }
+        let q = set[position],
+          a = answers[q.id];
+        $("sectionTitle").textContent =
+          selectedTopic === "All" ? "All questions" : selectedTopic;
+        $("position").textContent = `Question ${position + 1} / ${set.length}`;
+        $("topicPill").textContent = (q.topic + " · " + q.level).toUpperCase();
+        $("progress").style.width =
+          ((position + (a !== undefined ? 1 : 0)) / set.length) * 100 + "%";
+        $("prompt").textContent = q.prompt;
+        $("context").textContent = q.context || "";
+        $("code").hidden = !q.code;
+        $("code").textContent = q.code || "";
+        $("hint").textContent =
+          q.hint || "Re-read the prompt and identify the key condition.";
+        $("answers").innerHTML = q.options
+          .map((v, i) => {
+            let cls = "answer";
+            if (a !== undefined && i === q.answer) cls += " correct";
+            if (a === i && i !== q.answer) cls += " incorrect";
+            return `<button class="${cls}" data-answer="${i}" ${a !== undefined ? "disabled" : ""}><span class="letter">${"ABCD"[i]}</span><span>${v}</span></button>`;
+          })
+          .join("");
+        document.querySelectorAll("[data-answer]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              if (answers[q.id] === undefined) {
+                answers[q.id] = Number(b.dataset.answer);
+                render();
+              }
+            }),
+        );
+        let f = $("feedback");
+        if (a !== undefined) {
+          let good = a === q.answer;
+          f.className = "feedback show" + (good ? "" : " bad");
+          f.innerHTML = `<strong>${good ? "Correct." : "Not quite. Correct answer: " + "ABCD"[q.answer] + "."}</strong><p>${q.why}</p>`;
+        } else {
+          f.className = "feedback";
+          f.innerHTML = "";
+        }
+        $("previous").disabled = position === 0;
+        $("skip").textContent =
+          position === set.length - 1 ? "Finish set" : "Skip";
+        $("next").textContent =
+          position === set.length - 1 ? "See results" : "Next question →";
+        updateStats();
+      }
+      function finish() {
+        let done = set.filter((q) => answers[q.id] !== undefined),
+          right = done.filter((q) => answers[q.id] === q.answer).length,
+          pct = done.length ? Math.round((right / done.length) * 100) : 0;
+        $("questionPanel").style.display = "none";
+        $("results").classList.add("show");
+        $("score").textContent = pct + "%";
+        $("resultCopy").textContent =
+          `You answered ${done.length} of ${set.length} questions and got ${right} correct. ${pct >= 85 ? "Strong work. Keep challenging yourself." : pct >= 65 ? "A useful result. Review the explanations below and revisit the topics that need work." : "Use the review below as a study guide, then start another set and try again."}`;
+        let missed = set.filter(
+          (q) => answers[q.id] !== undefined && answers[q.id] !== q.answer,
+        );
+        $("review").innerHTML = missed.length
+          ? missed
+              .map(
+                (q) =>
+                  `<article><strong>${q.topic} / ${q.prompt}</strong><p>Your answer: ${q.options[answers[q.id]]}</p><p>Correct answer: ${q.options[q.answer]}</p><p>${q.why}</p></article>`,
+              )
+              .join("")
+          : "<article><strong>No incorrect answers recorded.</strong><p>Try a harder level or a different topic.</p></article>";
+        updateStats();
+      }
+      $("previous").onclick = () => {
+        if (position > 0) {
+          position--;
+          render();
+        }
+      };
+      $("next").onclick = () => {
+        if (position < set.length - 1) {
+          position++;
+          render();
+        } else finish();
+      };
+      $("skip").onclick = () => {
+        if (position < set.length - 1) {
+          position++;
+          render();
+        } else finish();
+      };
+      $("newSet").onclick = buildSet;
+      $("difficulty").onchange = buildSet;
+      $("sessionSize").onchange = buildSet;
+      $("reviewAgain").onclick = buildSet;
+      renderTopics();
+      buildSet();
+    </script>
+  </body>
+</html>

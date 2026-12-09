@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Algorithm Lab</title>
+    <style>
+      :root {
+        --bg: #f4f5f1;
+        --paper: #fff;
+        --ink: #202720;
+        --muted: #737b73;
+        --line: #dce1d9;
+        --blue: #315e7a;
+        --bar: #91a6b1;
+        --compare: #d99a43;
+        --swap: #c66b5b;
+        --sorted: #71977d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .shell {
+        width: min(1200px, calc(100% - 36px));
+        margin: auto;
+      }
+      header {
+        height: 64px;
+        background: white;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+      }
+      .brand {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+      }
+      .brand b,
+      .eyebrow {
+        color: var(--blue);
+      }
+      main {
+        padding: 32px 0;
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 24px;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 4vw, 44px);
+        font-weight: 500;
+        letter-spacing: -0.05em;
+        margin: 8px 0;
+      }
+      .subtitle {
+        color: var(--muted);
+        margin: 0;
+      }
+      .status {
+        border: 1px solid var(--line);
+        background: white;
+        padding: 9px 12px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 14px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        box-shadow: 0 2px 10px #17281708;
+      }
+      .side {
+        padding: 19px;
+      }
+      .label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        font-weight: 800;
+        margin: 0 0 14px;
+      }
+      .field {
+        margin-bottom: 18px;
+      }
+      .field label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 650;
+        margin-bottom: 8px;
+      }
+      .field label span {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      select,
+      input[type="text"] {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: white;
+        padding: 10px;
+        color: var(--ink);
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--blue);
+      }
+      .btn {
+        border: 1px solid var(--line);
+        background: white;
+        padding: 9px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .btn:hover {
+        background: #f1f4f0;
+      }
+      .primary {
+        background: var(--blue);
+        color: white;
+        border-color: var(--blue);
+      }
+      .primary:hover {
+        background: #244961;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      .row > * {
+        flex: 1;
+        min-width: 0;
+      }
+      .hr {
+        height: 1px;
+        background: var(--line);
+        margin: 20px 0;
+      }
+      .hint {
+        font-size: 11px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+        margin-bottom: 11px;
+      }
+      .stat {
+        background: white;
+        border: 1px solid var(--line);
+        padding: 13px;
+      }
+      .stat small {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 750;
+      }
+      .stat strong {
+        font-size: 23px;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+      .visual {
+        padding: 18px;
+      }
+      .visual-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .visual-head strong {
+        font-size: 13px;
+      }
+      .legend {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .swatch {
+        width: 8px;
+        height: 8px;
+        display: inline-block;
+      }
+      .canvas {
+        height: 350px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 3px;
+        padding: 15px 3px 0;
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .bar {
+        background: var(--bar);
+        flex: 1;
+        min-width: 2px;
+        max-width: 34px;
+        position: relative;
+        border-radius: 1px 1px 0 0;
+        transition:
+          height 0.1s,
+          background 0.1s;
+      }
+      .bar.compare {
+        background: var(--compare);
+      }
+      .bar.swap {
+        background: var(--swap);
+      }
+      .bar.sorted {
+        background: var(--sorted);
+      }
+      .bar.pivot {
+        background: #927bb3;
+      }
+      .bar-label {
+        position: absolute;
+        top: 4px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        font-size: 9px;
+        font-weight: 700;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .spacer {
+        flex: 1;
+      }
+      .stepcount {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .explain {
+        display: flex;
+        gap: 10px;
+        background: #f5f7f4;
+        border: 1px solid var(--line);
+        padding: 12px 14px;
+        margin-top: 11px;
+      }
+      .explain b {
+        font-size: 10px;
+        color: var(--blue);
+        letter-spacing: 0.1em;
+      }
+      .explain p {
+        margin: 0;
+        font-size: 12px;
+        color: #555e55;
+        line-height: 1.5;
+      }
+      .lower {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+        margin-top: 11px;
+      }
+      .info {
+        padding: 16px;
+      }
+      .info h2 {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        color: var(--muted);
+        margin: 0 0 10px;
+      }
+      .info p {
+        font-size: 12px;
+        color: #596159;
+        line-height: 1.6;
+        margin: 0;
+      }
+      .complex {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+      }
+      .complex div {
+        background: #f5f6f2;
+        padding: 8px;
+      }
+      .complex small {
+        font-size: 9px;
+        color: var(--muted);
+        display: block;
+        text-transform: uppercase;
+      }
+      .complex strong {
+        font-size: 13px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 17px 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      @media (max-width: 800px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0 15px;
+        }
+        .side > .label,
+        .side > .hr,
+        .customwrap {
+          grid-column: 1/-1;
+        }
+        .canvas {
+          height: 300px;
+        }
+      }
+      @media (max-width: 550px) {
+        .shell {
+          width: calc(100% - 22px);
+        }
+        .head {
+          align-items: start;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .side {
+          display: block;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .lower {
+          grid-template-columns: 1fr;
+        }
+        .canvas {
+          height: 245px;
+          gap: 2px;
+        }
+        .visual {
+          padding: 12px 8px;
+        }
+        .legend {
+          gap: 6px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <div class="brand">ALGORITHM <b>LAB</b></div>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="head">
+        <div>
+          <div class="eyebrow">Data structures & algorithms / 01</div>
+          <h1>Sorting visualizer</h1>
+          <p class="subtitle">
+            Explore how sorting algorithms organize a sequence of values.
+          </p>
+        </div>
+        <div class="status" id="status">Ready to run</div>
+      </div>
+      <div class="layout">
+        <aside class="panel side">
+          <p class="label">Algorithm setup</p>
+          <div class="field">
+            <label for="algorithm">Algorithm</label
+            ><select id="algorithm">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="merge">Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="size"
+              >Array size <span id="sizeValue">42 values</span></label
+            ><input id="size" type="range" min="8" max="100" value="42" />
+          </div>
+          <div class="field">
+            <label for="speed"
+              >Animation speed <span id="speedValue">Medium</span></label
+            ><input id="speed" type="range" min="1" max="100" value="55" />
+          </div>
+          <div class="row">
+            <button class="btn" id="randomize">↻ Randomize</button
+            ><button class="btn" id="reset">Reset</button>
+          </div>
+          <div class="hr"></div>
+          <p class="label">Custom values</p>
+          <div class="customwrap">
+            <div class="row">
+              <input
+                id="custom"
+                type="text"
+                placeholder="9, 4, 7, 1, 5"
+              /><button class="btn" id="apply">Apply</button>
+            </div>
+            <p class="hint">
+              Enter 2–100 comma-separated whole numbers from 1 to 999.
+            </p>
+          </div>
+          <div class="hr"></div>
+          <p class="label">How to use</p>
+          <p class="hint">
+            Choose an algorithm and press Play. Step advances one recorded
+            operation. Colors indicate comparisons, swaps, pivots, and finalized
+            values.
+          </p>
+        </aside>
+        <section>
+          <div class="stats">
+            <div class="stat">
+              <small>Comparisons</small><strong id="comparisons">0</strong>
+            </div>
+            <div class="stat">
+              <small>Writes / swaps</small><strong id="writes">0</strong>
+            </div>
+            <div class="stat">
+              <small>Operations</small><strong id="operations">0</strong>
+            </div>
+            <div class="stat">
+              <small>Elapsed</small><strong id="elapsed">0.0s</strong>
+            </div>
+          </div>
+          <div class="panel visual">
+            <div class="visual-head">
+              <strong id="algoName">Bubble Sort</strong>
+              <div class="legend">
+                <span
+                  ><i class="swatch" style="background: var(--bar)"></i
+                  >Values</span
+                ><span
+                  ><i class="swatch" style="background: var(--compare)"></i
+                  >Compare</span
+                ><span
+                  ><i class="swatch" style="background: var(--swap)"></i
+                  >Write/swap</span
+                ><span
+                  ><i class="swatch" style="background: var(--sorted)"></i
+                  >Sorted</span
+                >
+              </div>
+            </div>
+            <div
+              class="canvas"
+              id="canvas"
+              role="img"
+              aria-label="Animated array bar chart"
+            ></div>
+            <div class="controls">
+              <button class="btn primary" id="play">▶ Play</button
+              ><button class="btn" id="step">Step →</button
+              ><button class="btn" id="pause">Ⅱ Pause</button
+              ><span class="spacer"></span
+              ><span class="stepcount" id="stepCount">Step 0 / 0</span>
+            </div>
+          </div>
+          <div class="explain">
+            <b>STEP</b>
+            <p id="explanation" aria-live="polite">
+              Ready. Press Play to begin or Step to advance one operation.
+            </p>
+          </div>
+          <div class="lower">
+            <div class="panel info">
+              <h2>Algorithm overview</h2>
+              <p id="overview"></p>
+            </div>
+            <div class="panel info">
+              <h2>Time complexity</h2>
+              <div class="complex">
+                <div><small>Best</small><strong id="best"></strong></div>
+                <div><small>Average</small><strong id="average"></strong></div>
+                <div><small>Worst</small><strong id="worst"></strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="shell">
+        Algorithm Lab · Interactive learning tool · HTML / CSS / JavaScript
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const $ = (id) => document.getElementById(id),
+          meta = {
+            bubble: [
+              "Bubble Sort",
+              "Adjacent values are compared and swapped when out of order. Each pass moves a large value toward the end.",
+              "O(n)",
+              "O(n²)",
+              "O(n²)",
+            ],
+            selection: [
+              "Selection Sort",
+              "Finds the smallest value in the unsorted section and places it in the next position.",
+              "O(n²)",
+              "O(n²)",
+              "O(n²)",
+            ],
+            insertion: [
+              "Insertion Sort",
+              "Builds a sorted prefix by shifting larger values and inserting the current value into its correct place.",
+              "O(n)",
+              "O(n²)",
+              "O(n²)",
+            ],
+            merge: [
+              "Merge Sort",
+              "Recursively divides the array, sorts each half, and merges the halves in order.",
+              "O(n log n)",
+              "O(n log n)",
+              "O(n log n)",
+            ],
+            quick: [
+              "Quick Sort",
+              "Partitions around a pivot so smaller values go left and larger values go right, then sorts the partitions.",
+              "O(n log n)",
+              "O(n log n)",
+              "O(n²)",
+            ],
+          };
+        let original = [],
+          steps = [],
+          pos = 0,
+          playing = false,
+          timer = null,
+          cmpCount = 0,
+          writeCount = 0,
+          started = 0,
+          elapsedMs = 0;
+        function random(n = +$("size").value) {
+          return Array.from(
+            { length: n },
+            () => 1 + Math.floor(Math.random() * 99),
+          );
+        }
+        function render(s) {
+          let a = s.a,
+            max = Math.max(...a, 1);
+          $("canvas").innerHTML = "";
+          a.forEach((v, i) => {
+            let b = document.createElement("div");
+            b.className = "bar";
+            b.style.height = Math.max(3, (v / max) * 100) + "%";
+            b.title = `index ${i}: ${v}`;
+            if (s.sorted.includes(i)) b.classList.add("sorted");
+            else if (s.hi.some((h) => h.i === i && h.t === "write"))
+              b.classList.add("swap");
+            else if (s.hi.some((h) => h.i === i && h.t === "pivot"))
+              b.classList.add("pivot");
+            else if (s.hi.some((h) => h.i === i)) b.classList.add("compare");
+            if (a.length <= 24) {
+              let l = document.createElement("span");
+              l.className = "bar-label";
+              l.textContent = v;
+              b.append(l);
+            }
+            $("canvas").append(b);
+          });
+        }
+        function snap(a, text, hi = [], sorted = [], kind = "op") {
+          steps.push({
+            a: a.slice(),
+            text,
+            hi: hi.map((x) => ({ ...x })),
+            sorted: sorted.slice(),
+            kind,
+          });
+        }
+        function generate(input, algo) {
+          steps = [];
+          cmpCount = 0;
+          writeCount = 0;
+          let a = input.slice(),
+            done = [];
+          const cmp = (i, j) => {
+            cmpCount++;
+            snap(
+              a,
+              `Compare ${a[i]} at index ${i} with ${a[j]} at index ${j}.`,
+              [
+                { i, t: "compare" },
+                { i: j, t: "compare" },
+              ],
+              done,
+              "compare",
+            );
+          };
+          const swap = (i, j) => {
+            [a[i], a[j]] = [a[j], a[i]];
+            writeCount += 2;
+            snap(
+              a,
+              `Swap index ${i} and ${j}. Values are now ${a[i]} and ${a[j]}.`,
+              [
+                { i, t: "write" },
+                { i: j, t: "write" },
+              ],
+              done,
+              "write",
+            );
+          };
+          if (algo === "bubble") {
+            for (let end = a.length - 1; end > 0; end--) {
+              let changed = false;
+              for (let j = 0; j < end; j++) {
+                cmp(j, j + 1);
+                if (a[j] > a[j + 1]) {
+                  swap(j, j + 1);
+                  changed = true;
+                }
+              }
+              done.push(end);
+              snap(
+                a,
+                `Pass finished. Index ${end} is in its final position.`,
+                [],
+                done,
+                "mark",
+              );
+              if (!changed) {
+                done = Array.from({ length: a.length }, (_, i) => i);
+                break;
+              }
+            }
+          } else if (algo === "selection") {
+            for (let i = 0; i < a.length; i++) {
+              let min = i;
+              for (let j = i + 1; j < a.length; j++) {
+                cmp(min, j);
+                if (a[j] < a[min]) min = j;
+              }
+              if (min !== i) swap(i, min);
+              done.push(i);
+              snap(
+                a,
+                `Index ${i} finalized with value ${a[i]}.`,
+                [],
+                done,
+                "mark",
+              );
+            }
+          } else if (algo === "insertion") {
+            for (let i = 1; i < a.length; i++) {
+              let key = a[i],
+                j = i - 1;
+              snap(
+                a,
+                `Insert ${key} into the sorted prefix.`,
+                [{ i, t: "pivot" }],
+                done,
+              );
+              while (j >= 0) {
+                cmp(j, i);
+                if (a[j] > key) {
+                  a[j + 1] = a[j];
+                  writeCount++;
+                  snap(
+                    a,
+                    `Shift ${a[j]} right by one position.`,
+                    [
+                      { i: j, t: "write" },
+                      { i: j + 1, t: "write" },
+                    ],
+                    done,
+                    "write",
+                  );
+                  j--;
+                } else break;
+              }
+              a[j + 1] = key;
+              writeCount++;
+              snap(
+                a,
+                `Place ${key} at index ${j + 1}.`,
+                [{ i: j + 1, t: "write" }],
+                done,
+                "write",
+              );
+            }
+          } else if (algo === "merge") {
+            function ms(lo, hi) {
+              if (hi - lo < 2) return;
+              let mid = (lo + hi) >> 1;
+              ms(lo, mid);
+              ms(mid, hi);
+              let L = a.slice(lo, mid),
+                R = a.slice(mid, hi),
+                i = 0,
+                j = 0,
+                k = lo;
+              while (i < L.length && j < R.length) {
+                cmpCount++;
+                snap(
+                  a,
+                  `Compare ${L[i]} from left half with ${R[j]} from right half.`,
+                  [
+                    { i: k, t: "compare" },
+                    { i: Math.min(k + 1, hi - 1), t: "compare" },
+                  ],
+                  done,
+                  "compare",
+                );
+                a[k] = L[i] <= R[j] ? L[i++] : R[j++];
+                writeCount++;
+                snap(
+                  a,
+                  `Write next smallest value at index ${k}.`,
+                  [{ i: k, t: "write" }],
+                  done,
+                  "write",
+                );
+                k++;
+              }
+              while (i < L.length) {
+                a[k] = L[i++];
+                writeCount++;
+                snap(
+                  a,
+                  `Copy left value into index ${k}.`,
+                  [{ i: k, t: "write" }],
+                  done,
+                  "write",
+                );
+                k++;
+              }
+              while (j < R.length) {
+                a[k] = R[j++];
+                writeCount++;
+                snap(
+                  a,
+                  `Copy right value into index ${k}.`,
+                  [{ i: k, t: "write" }],
+                  done,
+                  "write",
+                );
+                k++;
+              }
+            }
+            ms(0, a.length);
+          } else if (algo === "quick") {
+            function part(lo, hi) {
+              let pivot = a[hi],
+                i = lo;
+              snap(
+                a,
+                `Choose ${pivot} as pivot at index ${hi}.`,
+                [{ i: hi, t: "pivot" }],
+                done,
+              );
+              for (let j = lo; j < hi; j++) {
+                cmp(j, hi);
+                if (a[j] < pivot) {
+                  if (i !== j) swap(i, j);
+                  i++;
+                }
+              }
+              if (i !== hi) swap(i, hi);
+              done.push(i);
+              snap(
+                a,
+                `Pivot ${pivot} settled at index ${i}.`,
+                [{ i, t: "pivot" }],
+                done,
+                "mark",
+              );
+              return i;
+            }
+            function qs(lo, hi) {
+              if (lo < hi) {
+                let p = part(lo, hi);
+                qs(lo, p - 1);
+                qs(p + 1, hi);
+              }
+            }
+            qs(0, a.length - 1);
+          }
+          done = Array.from({ length: a.length }, (_, i) => i);
+          snap(a, meta[algo][0] + " complete.", [], done, "done");
+        }
+        function stats() {
+          $("comparisons").textContent = cmpCount.toLocaleString();
+          $("writes").textContent = writeCount.toLocaleString();
+          $("operations").textContent = pos.toLocaleString();
+          $("elapsed").textContent = (elapsedMs / 1000).toFixed(1) + "s";
+          $("stepCount").textContent = `Step ${pos} / ${steps.length}`;
+        }
+        function show(i) {
+          pos = Math.max(0, Math.min(i, steps.length - 1));
+          let s = steps[pos];
+          render(s);
+          $("explanation").textContent = s.text;
+          $("status").textContent =
+            s.kind === "done" ? "Completed" : playing ? "Running" : "Paused";
+          stats();
+          if (s.kind === "done") pause();
+        }
+        function pause() {
+          playing = false;
+          clearTimeout(timer);
+          if (started) {
+            elapsedMs += performance.now() - started;
+            started = 0;
+          }
+          $("play").textContent = "▶ Play";
+          if (pos === steps.length - 1) $("status").textContent = "Completed";
+          stats();
+        }
+        function tick() {
+          if (!playing) return;
+          if (pos >= steps.length - 1) {
+            pause();
+            return;
+          }
+          show(pos + 1);
+          if (playing && pos < steps.length - 1)
+            timer = setTimeout(
+              tick,
+              Math.max(15, 260 - +$("speed").value * 2.4),
+            );
+          else pause();
+        }
+        function play() {
+          if (playing) return;
+          if (pos >= steps.length - 1) reset();
+          playing = true;
+          started = performance.now();
+          $("play").textContent = "▶ Playing";
+          $("status").textContent = "Running";
+          timer = setTimeout(tick, Math.max(15, 260 - +$("speed").value * 2.4));
+        }
+        function reset() {
+          pause();
+          generate(original, $("algorithm").value);
+          pos = 0;
+          elapsedMs = 0;
+          started = 0;
+          show(0);
+          $("status").textContent = "Ready to run";
+        }
+        function setValues(v) {
+          pause();
+          original = v.slice();
+          $("size").value = v.length;
+          $("sizeValue").textContent = v.length + " values";
+          reset();
+        }
+        function updateAlgo() {
+          let m = meta[$("algorithm").value];
+          $("algoName").textContent = m[0];
+          $("overview").textContent = m[1];
+          $("best").textContent = m[2];
+          $("average").textContent = m[3];
+          $("worst").textContent = m[4];
+          reset();
+        }
+        $("algorithm").addEventListener("change", updateAlgo);
+        $("size").addEventListener("input", () => {
+          $("sizeValue").textContent = $("size").value + " values";
+          setValues(random(+$("size").value));
+        });
+        $("speed").addEventListener("input", () => {
+          $("speedValue").textContent =
+            +$("speed").value < 30
+              ? "Slow"
+              : +$("speed").value < 70
+                ? "Medium"
+                : "Fast";
+        });
+        $("randomize").onclick = () => setValues(random());
+        $("reset").onclick = reset;
+        $("play").onclick = play;
+        $("pause").onclick = pause;
+        $("step").onclick = () => {
+          pause();
+          if (pos >= steps.length - 1) reset();
+          if (pos < steps.length - 1) {
+            show(pos + 1);
+          }
+        };
+        $("apply").onclick = () => {
+          let raw = $("custom").value.trim();
+          if (!raw) {
+            alert("Enter comma-separated values.");
+            return;
+          }
+          let vals = raw.split(",").map((x) => Number(x.trim()));
+          if (
+            vals.length < 2 ||
+            vals.length > 100 ||
+            vals.some((x) => !Number.isInteger(x) || x < 1 || x > 999)
+          ) {
+            alert("Enter 2–100 whole numbers from 1 to 999.");
+            return;
+          }
+          setValues(vals);
+        };
+        original = random();
+        updateAlgo();
+        $("speedValue").textContent = "Medium";
+      })();
+    </script>
+  </body>
+</html>
