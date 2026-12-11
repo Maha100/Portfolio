@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Logic Lab — Browser Circuit Simulator</title>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --panel: #121a2d;
+        --panel2: #18233a;
+        --line: #2b3b59;
+        --text: #e8eefb;
+        --muted: #91a1bd;
+        --cyan: #56d7e8;
+        --green: #65dfa1;
+        --red: #ff7777;
+        --yellow: #f4c96b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.4 Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      header {
+        height: 64px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #0e1527;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.3px;
+        font-size: 17px;
+      }
+      .brand span {
+        color: var(--cyan);
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 12px;
+        margin-left: 12px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      button {
+        background: #22314d;
+        color: var(--text);
+        border: 1px solid #3b5075;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--cyan);
+        background: #2a3c5d;
+      }
+      button.primary {
+        background: #087f91;
+        border-color: #21b5c6;
+        color: white;
+      }
+      button.danger {
+        color: #ffaaaa;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 205px minmax(0, 1fr) 245px;
+        height: calc(100vh - 64px);
+        min-height: 500px;
+      }
+      aside {
+        background: var(--panel);
+        padding: 16px;
+        border-right: 1px solid var(--line);
+        overflow: auto;
+      }
+      aside.right {
+        border-right: 0;
+        border-left: 1px solid var(--line);
+      }
+      h3 {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--muted);
+        margin: 5px 0 12px;
+      }
+      .tool {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        margin: 7px 0;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--panel2);
+        cursor: grab;
+        user-select: none;
+      }
+      .tool:hover {
+        border-color: var(--cyan);
+      }
+      .symbol {
+        width: 30px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 6px;
+        background: #263b5b;
+        color: var(--cyan);
+        font-weight: 800;
+        font-size: 12px;
+      }
+      .tool small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.55;
+        margin: 12px 2px;
+      }
+      .workspace {
+        position: relative;
+        overflow: hidden;
+        background-color: #0d1425;
+        background-image: radial-gradient(#263651 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      #stage {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+      }
+      .node rect.body {
+        fill: #182640;
+        stroke: #506486;
+        stroke-width: 1.5;
+        rx: 10;
+      }
+      .node text {
+        fill: var(--text);
+        font-size: 13px;
+        font-weight: 700;
+        pointer-events: none;
+      }
+      .node .subtext {
+        fill: #9fb0ca;
+        font-size: 10px;
+        font-weight: 500;
+      }
+      .node.input rect.body {
+        fill: #153d42;
+        stroke: #328d91;
+      }
+      .node.output rect.body {
+        fill: #3b2d4b;
+        stroke: #9066ae;
+      }
+      .node.custom rect.body {
+        fill: #233d36;
+        stroke: #65a88b;
+      }
+      .node.selected rect.body {
+        stroke: var(--yellow);
+        stroke-width: 2.5;
+      }
+      .selection-box {
+        fill: #75c8ff26;
+        stroke: #75c8ff;
+        stroke-width: 1;
+        stroke-dasharray: 5 3;
+      }
+      .port {
+        fill: #0b1020;
+        stroke: #9fb4d5;
+        stroke-width: 2;
+        cursor: crosshair;
+      }
+      .port:hover {
+        fill: var(--cyan);
+        stroke: white;
+      }
+      .port.hot {
+        fill: var(--yellow);
+        stroke: white;
+      }
+      .wire {
+        fill: none;
+        stroke: #6684aa;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        cursor: pointer;
+      }
+      .wire.on {
+        stroke: var(--green);
+        stroke-width: 3.8;
+      }
+      .wire.off {
+        stroke: #62738e;
+      }
+      .wire:hover {
+        stroke: var(--yellow);
+        stroke-width: 5;
+      }
+      .wire.selected {
+        stroke: var(--yellow);
+        stroke-width: 5;
+      }
+      .wire-hit {
+        fill: none;
+        stroke: transparent;
+        stroke-width: 16;
+        cursor: pointer;
+      }
+      #status {
+        position: absolute;
+        left: 14px;
+        bottom: 12px;
+        background: #111d31ef;
+        border: 1px solid var(--line);
+        padding: 8px 11px;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 12px;
+        pointer-events: none;
+      }
+      #toast {
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #203550;
+        border: 1px solid #4b7195;
+        border-radius: 8px;
+        padding: 9px 14px;
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+      #toast.show {
+        opacity: 1;
+      }
+      .stat {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 10px;
+        margin: 8px 0;
+        background: var(--panel2);
+      }
+      .stat b {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .stat span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .key {
+        display: inline-block;
+        border: 1px solid #52627c;
+        border-radius: 4px;
+        padding: 1px 5px;
+        color: #dbe6f8;
+        font-size: 10px;
+      }
+      #componentList .tool {
+        cursor: pointer;
+      }
+      .smallbtn {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 17px 0;
+      }
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: 160px minmax(0, 1fr);
+          height: auto;
+          min-height: calc(100vh - 64px);
+        }
+        aside.right {
+          display: none;
+        }
+        .sub {
+          display: none;
+        }
+      }
+      @media (max-width: 600px) {
+        header {
+          height: auto;
+          min-height: 64px;
+          align-items: flex-start;
+          gap: 10px;
+          padding: 12px;
+          flex-direction: column;
+        }
+        main {
+          height: calc(100vh - 110px);
+          grid-template-columns: 125px minmax(0, 1fr);
+        }
+        aside {
+          padding: 9px;
+        }
+        .tool {
+          padding: 7px;
+          gap: 6px;
+        }
+        .tool small {
+          display: none;
+        }
+        .actions button {
+          padding: 6px 8px;
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <span class="brand">◈ LOGIC<span>LAB</span></span
+        ><span class="sub">Build · simulate · compose</span>
+      </div>
+      <div class="actions">
+        <button id="componentBtn">Create component</button>
+        <button id="undoBtn" title="Undo (Ctrl or Command+Z)" disabled>
+          Undo
+        </button>
+        <button id="redoBtn" title="Redo (Ctrl or Command+Shift+Z)" disabled>
+          Redo
+        </button>
+        <button id="deleteBtn" class="danger">Delete selected</button>
+        <button id="clearBtn">Clear</button>
+        <button id="exportBtn">Export</button>
+        <button id="importBtn">Import</button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <h3>Place components</h3>
+        <div class="tool" draggable="true" data-type="input">
+          <div class="symbol">IN</div>
+          <div>Input<small>Toggle 0 / 1</small></div>
+        </div>
+        <div class="tool" draggable="true" data-type="output">
+          <div class="symbol">OUT</div>
+          <div>Output<small>Displays result</small></div>
+        </div>
+        <div class="tool" draggable="true" data-type="and">
+          <div class="symbol">AND</div>
+          <div>AND gate<small>Both inputs are 1</small></div>
+        </div>
+        <div class="tool" draggable="true" data-type="or">
+          <div class="symbol">OR</div>
+          <div>OR gate<small>Either input is 1</small></div>
+        </div>
+        <div class="tool" draggable="true" data-type="not">
+          <div class="symbol">NOT</div>
+          <div>NOT gate<small>Inverts one input</small></div>
+        </div>
+        <div class="tool" draggable="true" data-type="xor">
+          <div class="symbol">XOR</div>
+          <div>XOR gate<small>Inputs are different</small></div>
+        </div>
+        <div class="tool" draggable="true" data-type="nand">
+          <div class="symbol">NAND</div>
+          <div>NAND gate<small>Inverted AND</small></div>
+        </div>
+        <div class="tool" draggable="true" data-type="nor">
+          <div class="symbol">NOR</div>
+          <div>NOR gate<small>Inverted OR</small></div>
+        </div>
+        <div class="tool" draggable="true" data-type="buffer">
+          <div class="symbol">BUF</div>
+          <div>Buffer<small>Copies input</small></div>
+        </div>
+        <hr />
+        <h3>Your components</h3>
+        <div id="componentList">
+          <div class="note">
+            Create a component from a finished circuit to reuse it in other
+            designs.
+          </div>
+        </div>
+        <p class="note">
+          Drag blocks onto the grid. Drag a block to move it. Click an input
+          block to toggle it. Connect by dragging from an output pin to an input
+          pin. Click or drag from a wire to branch from it.
+        </p>
+        <p class="note">
+          Drag on empty canvas to select components, or Shift-click to add or
+          remove a component. Press Backspace or Delete to remove the selection.
+        </p>
+      </aside>
+      <section class="workspace" id="workspace">
+        <svg id="stage" xmlns="http://www.w3.org/2000/svg">
+          <g id="wires"></g>
+          <g id="nodes"></g>
+          <g id="temp" pointer-events="none"></g>
+        </svg>
+        <div id="status">Ready · Drag a component onto the canvas</div>
+        <div id="toast"></div>
+      </section>
+      <aside class="right">
+        <h3>Inspector</h3>
+        <div id="inspector" class="note">
+          Select a block or wire to inspect it.
+        </div>
+        <hr />
+        <h3>Simulation</h3>
+        <div class="stat">
+          <b id="simState">No circuit evaluated</b
+          ><span>Signal values update automatically.</span>
+        </div>
+        <div id="ioReadout"></div>
+        <hr />
+        <h3>How wiring works</h3>
+        <p class="note">
+          A wire can feed multiple destinations. To branch from an existing
+          wire, click the wire and then click an input pin, or drag directly
+          from the wire to the pin. Press Esc to cancel.
+        </p>
+        <p class="note">
+          Inputs are placed on the left and outputs on the right by default, but
+          you can move them wherever you like. Add as many as your design needs.
+        </p>
+        <p class="note">
+          A gate with an unconnected input reads as 0. Feedback loops are
+          detected and reported instead of freezing the page.
+        </p>
+      </aside>
+    </main>
+    <script>
+      (() => {
+        const svg = document.getElementById("stage"),
+          wireLayer = document.getElementById("wires"),
+          nodeLayer = document.getElementById("nodes"),
+          tempLayer = document.getElementById("temp");
+        const NS = "http://www.w3.org/2000/svg";
+        let nodes = [],
+          wires = [],
+          components = [],
+          selected = null,
+          selectedNodes = new Set(),
+          wireStart = null,
+          dragNode = null,
+          marquee = null,
+          nextId = 1,
+          simValues = {};
+        const $ = (id) => document.getElementById(id),
+          workspace = $("workspace");
+        const specs = {
+          input: { label: "INPUT", w: 104, h: 62, ins: 0, outs: 1 },
+          output: { label: "OUTPUT", w: 104, h: 62, ins: 1, outs: 0 },
+          and: { label: "AND", w: 100, h: 70, ins: 2, outs: 1 },
+          or: { label: "OR", w: 100, h: 70, ins: 2, outs: 1 },
+          not: { label: "NOT", w: 100, h: 70, ins: 1, outs: 1 },
+          xor: { label: "XOR", w: 100, h: 70, ins: 2, outs: 1 },
+          nand: { label: "NAND", w: 100, h: 70, ins: 2, outs: 1 },
+          nor: { label: "NOR", w: 100, h: 70, ins: 2, outs: 1 },
+          buffer: { label: "BUFFER", w: 100, h: 70, ins: 1, outs: 1 },
+          custom: { label: "COMPONENT", w: 140, h: 76, ins: 1, outs: 1 },
+        };
+        const undoStack = [],
+          redoStack = [];
+        function circuitSnapshot() {
+          return {
+            nodes: nodes.map((node) => ({ ...node })),
+            wires: wires.slice(),
+            selected,
+            selectedNodes: new Set(selectedNodes),
+            nextId,
+          };
+        }
+        function updateHistoryButtons() {
+          $("undoBtn").disabled = !undoStack.length;
+          $("redoBtn").disabled = !redoStack.length;
+        }
+        function recordEdit() {
+          undoStack.push(circuitSnapshot());
+          if (undoStack.length > 100) undoStack.shift();
+          redoStack.length = 0;
+          updateHistoryButtons();
+        }
+        function restoreEdit(source, destination, status) {
+          if (!source.length) return;
+          destination.push(circuitSnapshot());
+          ({ nodes, wires, selected, selectedNodes, nextId } = source.pop());
+          wireStart = null;
+          dragNode = null;
+          marquee = null;
+          updateHistoryButtons();
+          run();
+          $("status").textContent = status;
+        }
+        $("undoBtn").onclick = () =>
+          restoreEdit(undoStack, redoStack, "Edit undone");
+        $("redoBtn").onclick = () =>
+          restoreEdit(redoStack, undoStack, "Edit redone");
+        function toggleInput(node) {
+          recordEdit();
+          node.value = 1 - node.value;
+          run();
+        }
+        function point(e) {
+          let p = svg.createSVGPoint();
+          p.x = e.clientX;
+          p.y = e.clientY;
+          return p.matrixTransform(svg.getScreenCTM().inverse());
+        }
+        function el(tag, attrs, parent) {
+          let x = document.createElementNS(NS, tag);
+          Object.entries(attrs || {}).forEach(([k, v]) => x.setAttribute(k, v));
+          (parent || svg).appendChild(x);
+          return x;
+        }
+        function makeNode(type, x, y, extra = {}) {
+          let s = specs[type] || specs.custom,
+            n = {
+              id: nextId++,
+              type,
+              x,
+              y,
+              value: 0,
+              name: extra.name || s.label,
+              component: extra.component || null,
+            };
+          nodes.push(n);
+          render();
+          return n;
+        }
+        function counts(n) {
+          return n.type === "custom" && n.component
+            ? {
+                ins: n.component.inputs.length,
+                outs: n.component.outputs.length,
+              }
+            : (({ ins, outs }) => ({ ins, outs }))(
+                specs[n.type] || specs.custom,
+              );
+        }
+        function pin(n, side, index) {
+          let s = specs[n.type] || specs.custom,
+            c = counts(n);
+          return {
+            x: side === "in" ? n.x : n.x + s.w,
+            y:
+              n.y +
+              (s.h * (index + 1)) / (side === "in" ? c.ins + 1 : c.outs + 1),
+          };
+        }
+        function curvePath(a, b) {
+          const mid = (a.x + b.x) / 2;
+          return `M ${a.x} ${a.y} C ${mid} ${a.y}, ${mid} ${b.y}, ${b.x} ${b.y}`;
+        }
+        function wireOrigin(source, seen = new Set()) {
+          if (source.from !== "wire") {
+            const node = nodes.find((n) => n.id === source.from);
+            return node ? pin(node, "out", source.out || 0) : null;
+          }
+          if (seen.has(source.wireId)) return null;
+          const parent = wires.find((w) => w.id === source.wireId);
+          if (!parent) return null;
+          seen.add(parent.id);
+          return branchPointOn(parent, source.t, seen);
+        }
+        function branchPointOn(w, t, seen) {
+          const a = wireOrigin(w, seen),
+            target = nodes.find((n) => n.id === w.to);
+          if (!a || !target) return null;
+          const b = pin(target, "in", w.input || 0),
+            mid = (a.x + b.x) / 2,
+            u = 1 - t;
+          return {
+            x: u ** 3 * a.x + 3 * u * t * mid + t ** 3 * b.x,
+            y: u * u * (1 + 2 * t) * a.y + t * t * (3 - 2 * t) * b.y,
+          };
+        }
+        function drawWiring(cursor) {
+          tempLayer.replaceChildren();
+          if (marquee?.bounds)
+            el(
+              "rect",
+              { ...marquee.bounds, class: "selection-box" },
+              tempLayer,
+            );
+          for (const branch of [...wires, wireStart]) {
+            if (branch?.from !== "wire") continue;
+            const origin = wireOrigin(branch);
+            if (origin)
+              el(
+                "circle",
+                {
+                  cx: origin.x,
+                  cy: origin.y,
+                  r: branch === wireStart ? 6 : 4,
+                  fill:
+                    branch === wireStart
+                      ? "#f4c96b"
+                      : simValues[branch.id]
+                        ? "#65dfa1"
+                        : "#9fb4d5",
+                },
+                tempLayer,
+              );
+          }
+          const origin = wireStart && wireOrigin(wireStart);
+          if (origin && cursor)
+            el(
+              "path",
+              { d: curvePath(origin, cursor), class: "wire" },
+              tempLayer,
+            );
+        }
+        function render() {
+          wireLayer.replaceChildren();
+          nodeLayer.replaceChildren();
+          for (const w of wires) {
+            const origin = wireOrigin(w),
+              target = nodes.find((n) => n.id === w.to);
+            if (!origin || !target) continue;
+            const d = curvePath(origin, pin(target, "in", w.input || 0));
+            el(
+              "path",
+              {
+                d,
+                class:
+                  "wire " +
+                  (simValues[w.id] ? "on" : "off") +
+                  (selected?.kind === "wire" && selected.id === w.id
+                    ? " selected"
+                    : ""),
+              },
+              wireLayer,
+            );
+            const hit = el("path", { d, class: "wire-hit" }, wireLayer);
+            hit.addEventListener("pointerdown", (e) => {
+              if (e.button !== 0) return;
+              e.stopPropagation();
+              const cursor = point(e);
+              let bestT = 0,
+                bestDistance = Infinity;
+              for (let step = 0; step <= 100; step++) {
+                const t = step / 100,
+                  sample = branchPointOn(w, t);
+                const distance =
+                  (sample.x - cursor.x) ** 2 + (sample.y - cursor.y) ** 2;
+                if (distance < bestDistance) {
+                  bestDistance = distance;
+                  bestT = t;
+                }
+              }
+              selectedNodes.clear();
+              selected = { kind: "wire", id: w.id };
+              wireStart = { from: "wire", wireId: w.id, t: bestT };
+              svg.setPointerCapture(e.pointerId);
+              render();
+              $("status").textContent =
+                "Branch selected · click or release on an input pin";
+            });
+          }
+          nodes.forEach((n) => {
+            let s = specs[n.type] || specs.custom,
+              g = el(
+                "g",
+                {
+                  class:
+                    "node " +
+                    n.type +
+                    (selectedNodes.has(n.id) ? " selected" : ""),
+                  "data-node-id": n.id,
+                },
+                nodeLayer,
+              );
+            let r = el(
+              "rect",
+              { x: n.x, y: n.y, width: s.w, height: s.h, class: "body" },
+              g,
+            );
+            let label = n.type === "custom" ? n.name || "COMPONENT" : s.label;
+            el(
+              "text",
+              { x: n.x + s.w / 2, y: n.y + 25, "text-anchor": "middle" },
+              g,
+            ).textContent = label;
+            let val =
+              n.type === "input"
+                ? n.value
+                : n.type === "output"
+                  ? (simValues["n" + n.id] ?? "?")
+                  : (simValues["n" + n.id] ?? "");
+            el(
+              "text",
+              {
+                x: n.x + s.w / 2,
+                y: n.y + 45,
+                "text-anchor": "middle",
+                class: "subtext",
+              },
+              g,
+            ).textContent =
+              n.type === "input"
+                ? "click to toggle · " + n.value
+                : n.type === "output"
+                  ? "OUTPUT: " + val
+                  : n.type === "custom"
+                    ? "reusable logic"
+                    : val === ""
+                      ? "logic gate"
+                      : "OUT: " + val;
+            const nc = counts(n);
+            for (let i = 0; i < nc.ins; i++) {
+              const p = pin(n, "in", i);
+              const port = el(
+                "circle",
+                { cx: p.x, cy: p.y, r: 6, class: "port", "data-input": i },
+                g,
+              );
+              port.addEventListener("pointerdown", (e) => {
+                e.stopPropagation();
+                if (e.button === 0 && wireStart) finishWire(n, i);
+              });
+            }
+            for (let i = 0; i < nc.outs; i++) {
+              const p = pin(n, "out", i);
+              const port = el(
+                "circle",
+                { cx: p.x, cy: p.y, r: 6, class: "port" },
+                g,
+              );
+              port.addEventListener("pointerdown", (e) => {
+                if (e.button !== 0) return;
+                e.stopPropagation();
+                wireStart = { from: n.id, out: i };
+                svg.setPointerCapture(e.pointerId);
+                drawWiring();
+                $("status").textContent = "Click or release on an input pin";
+              });
+            }
+            g.addEventListener("pointerdown", (e) => {
+              if (e.button !== 0 || e.target.classList.contains("port")) return;
+              e.stopPropagation();
+              wireStart = null;
+              selected = null;
+              if (e.shiftKey) {
+                if (selectedNodes.has(n.id)) selectedNodes.delete(n.id);
+                else selectedNodes.add(n.id);
+                render();
+                return;
+              }
+              if (!selectedNodes.has(n.id)) selectedNodes = new Set([n.id]);
+              const positions = nodes
+                .filter((node) => selectedNodes.has(node.id))
+                .map((node) => ({ node, x: node.x, y: node.y }));
+              dragNode = { node: n, start: point(e), positions, moved: false };
+              svg.setPointerCapture(e.pointerId);
+              render();
+            });
+          });
+          drawWiring();
+          showInspector();
+        }
+        function removeWires(matches) {
+          const removed = new Set(wires.filter(matches).map((w) => w.id));
+          let size;
+          do {
+            size = removed.size;
+            for (const w of wires)
+              if (w.from === "wire" && removed.has(w.wireId)) removed.add(w.id);
+          } while (removed.size !== size);
+          wires = wires.filter((w) => !removed.has(w.id));
+        }
+        function finishWire(n, input) {
+          const existing = wires.find(
+            (w) => w.to === n.id && w.input === input,
+          );
+          const ancestors = new Set();
+          if (wireStart.from === "wire") wireOrigin(wireStart, ancestors);
+          if (existing && ancestors.has(existing.id)) {
+            $("status").textContent =
+              "Choose an input pin outside the source wire";
+            return;
+          }
+          recordEdit();
+          removeWires((w) => w.to === n.id && w.input === input);
+          wires.push({ id: nextId++, ...wireStart, to: n.id, input });
+          wireStart = null;
+          selected = null;
+          selectedNodes.clear();
+          run();
+          $("status").textContent = "Wire connected";
+        }
+        svg.addEventListener("pointermove", (e) => {
+          if (!dragNode && !wireStart && !marquee) return;
+          const cursor = point(e);
+          if (dragNode) {
+            const dx = cursor.x - dragNode.start.x,
+              dy = cursor.y - dragNode.start.y;
+            if (dragNode.moved || Math.hypot(dx, dy) >= 3) {
+              if (!dragNode.moved) recordEdit();
+              dragNode.moved = true;
+              const offsetX = Math.max(
+                dx,
+                8 - Math.min(...dragNode.positions.map((p) => p.x)),
+              );
+              const offsetY = Math.max(
+                dy,
+                8 - Math.min(...dragNode.positions.map((p) => p.y)),
+              );
+              for (const { node, x, y } of dragNode.positions) {
+                node.x = x + offsetX;
+                node.y = y + offsetY;
+              }
+              render();
+            }
+          } else if (marquee) updateMarquee(cursor);
+          else drawWiring(cursor);
+        });
+        function updateMarquee(cursor) {
+          const { start, initial } = marquee;
+          const width = Math.abs(cursor.x - start.x),
+            height = Math.abs(cursor.y - start.y);
+          if (!marquee.bounds && Math.hypot(width, height) < 3) return;
+          const x = Math.min(start.x, cursor.x),
+            y = Math.min(start.y, cursor.y);
+          marquee.bounds = { x, y, width, height };
+          selectedNodes = new Set(initial);
+          for (const n of nodes) {
+            const { w, h } = specs[n.type] || specs.custom;
+            if (
+              n.x <= x + width &&
+              n.x + w >= x &&
+              n.y <= y + height &&
+              n.y + h >= y
+            )
+              selectedNodes.add(n.id);
+          }
+          render();
+        }
+        svg.addEventListener("pointerup", (e) => {
+          if (marquee) {
+            updateMarquee(point(e));
+            marquee = null;
+            render();
+            return;
+          }
+          if (dragNode) {
+            const { node, moved } = dragNode;
+            dragNode = null;
+            if (!moved) {
+              selectedNodes = new Set([node.id]);
+              if (node.type === "input") toggleInput(node);
+              else render();
+            }
+            return;
+          }
+          if (!wireStart) return;
+          const port = document
+            .elementFromPoint(e.clientX, e.clientY)
+            ?.closest("[data-input]");
+          if (port) {
+            const id = Number(port.closest(".node").dataset.nodeId);
+            const target = nodes.find((n) => n.id === id);
+            if (target) finishWire(target, Number(port.dataset.input));
+          }
+          drawWiring();
+        });
+        svg.addEventListener("pointerdown", (e) => {
+          if (e.target !== svg || e.button !== 0) return;
+          const initial = new Set(selectedNodes);
+          if (!e.shiftKey) selectedNodes.clear();
+          selected = null;
+          wireStart = null;
+          marquee = {
+            start: point(e),
+            initial: e.shiftKey ? initial : [],
+            previous: initial,
+          };
+          svg.setPointerCapture(e.pointerId);
+          render();
+          $("status").textContent = "Ready";
+        });
+        svg.addEventListener("pointercancel", () => {
+          dragNode = null;
+          if (marquee) selectedNodes = marquee.previous;
+          marquee = null;
+          wireStart = null;
+          render();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape" || !wireStart) return;
+          wireStart = null;
+          drawWiring();
+          $("status").textContent = "Wiring canceled";
+        });
+        function evaluateCircuit(ns, ws) {
+          const values = {},
+            signals = {},
+            visiting = new Set(),
+            visitingWires = new Set();
+          const byTarget = new Map(),
+            byId = new Map(ws.map((w) => [w.id, w]));
+          for (const w of ws) {
+            if (!byTarget.has(w.to)) byTarget.set(w.to, []);
+            byTarget.get(w.to)[w.input] = w;
+          }
+          function wireValue(w) {
+            if (signals[w.id] !== undefined) return signals[w.id];
+            if (visitingWires.has(w.id))
+              throw Error(
+                "Feedback loop detected. This simulator currently evaluates acyclic circuits.",
+              );
+            visitingWires.add(w.id);
+            const parent = byId.get(w.wireId);
+            const signal =
+              w.from === "wire"
+                ? parent
+                  ? wireValue(parent)
+                  : 0
+                : val(w.from, w.out || 0);
+            visitingWires.delete(w.id);
+            return (signals[w.id] = signal);
+          }
+          function val(id, outputIndex = 0) {
+            const key = id + ":" + outputIndex;
+            if (values[key] !== undefined) return values[key];
+            const n = ns.find((x) => x.id === id);
+            if (!n) return 0;
+            if (visiting.has(key))
+              throw Error(
+                "Feedback loop detected. This simulator currently evaluates acyclic circuits.",
+              );
+            visiting.add(key);
+            const ins = Array(counts(n).ins).fill(0);
+            (byTarget.get(id) || []).forEach((w, i) => {
+              if (w) ins[i] = wireValue(w);
+            });
+            let out = 0;
+            if (n.type === "input") out = n.value;
+            else if (n.type === "output") out = ins[0];
+            else if (n.type === "custom" && n.component) {
+              let subNodes = JSON.parse(JSON.stringify(n.component.nodes));
+              (n.component.inputs || []).forEach((id, i) => {
+                let inputNode = subNodes.find((x) => x.id === id);
+                if (inputNode) inputNode.value = ins[i] || 0;
+              });
+              let result = evaluateCircuit(subNodes, n.component.wires);
+              out = result.outputs[outputIndex] || 0;
+            } else {
+              let a = ins[0] || 0,
+                b = ins[1] || 0;
+              switch (n.type) {
+                case "and":
+                  out = a & b;
+                  break;
+                case "or":
+                  out = a | b;
+                  break;
+                case "not":
+                  out = 1 - a;
+                  break;
+                case "xor":
+                  out = a ^ b;
+                  break;
+                case "nand":
+                  out = 1 - (a & b);
+                  break;
+                case "nor":
+                  out = 1 - (a | b);
+                  break;
+                case "buffer":
+                  out = a;
+                  break;
+              }
+            }
+            visiting.delete(key);
+            values[key] = out;
+            return out;
+          }
+          const outputs = ns
+            .filter((n) => n.type === "output")
+            .map((n) => val(n.id));
+          for (const n of ns) val(n.id);
+          for (const w of ws) wireValue(w);
+          return { values, outputs, signals };
+        }
+        function run() {
+          try {
+            let r = evaluateCircuit(nodes, wires);
+            simValues = {};
+            nodes.forEach((n) => {
+              simValues["n" + n.id] = r.values[n.id + ":0"] ?? 0;
+            });
+            wires.forEach((w) => {
+              simValues[w.id] = r.signals[w.id];
+            });
+            nodes
+              .filter((n) => n.type === "output")
+              .forEach((n, i) => (simValues["n" + n.id] = r.outputs[i]));
+            $("simState").textContent = "Circuit evaluated";
+            $("ioReadout").innerHTML = "";
+            nodes
+              .filter((n) => n.type === "input")
+              .forEach((n, i) => addReadout("Input " + (i + 1), n.value));
+            nodes
+              .filter((n) => n.type === "output")
+              .forEach((n, i) => addReadout("Output " + (i + 1), r.outputs[i]));
+            render();
+            return r;
+          } catch (err) {
+            simValues = {};
+            $("simState").textContent = err.message;
+            $("ioReadout").innerHTML = "";
+            render();
+            return null;
+          }
+        }
+        function addReadout(label, v) {
+          let d = document.createElement("div");
+          d.className = "stat";
+          d.innerHTML =
+            "<b>" +
+            label +
+            '</b><span>Signal: <strong style="color:' +
+            (v ? "#65dfa1" : "#91a1bd") +
+            '">' +
+            v +
+            "</strong></span>";
+          $("ioReadout").appendChild(d);
+        }
+        function showInspector() {
+          let box = $("inspector");
+          if (selectedNodes.size > 1) {
+            box.textContent = selectedNodes.size + " components selected";
+            return;
+          }
+          if (!selected && !selectedNodes.size) {
+            box.textContent = "Select a block or wire to inspect it.";
+            return;
+          }
+          if (selectedNodes.size === 1) {
+            let n = nodes.find((x) => selectedNodes.has(x.id));
+            if (!n) return;
+            box.innerHTML =
+              "<b>" +
+              n.name +
+              '</b><p class="note">Type: ' +
+              n.type.toUpperCase() +
+              "</p>" +
+              (n.type === "input"
+                ? '<button id="toggleInspect" class="smallbtn">Toggle input (' +
+                  n.value +
+                  ")</button>"
+                : "") +
+              '<p class="note">Position: ' +
+              Math.round(n.x) +
+              ", " +
+              Math.round(n.y) +
+              "</p>";
+            let b = $("toggleInspect");
+            if (b) b.onclick = () => toggleInput(n);
+          } else {
+            box.innerHTML =
+              '<b>Wire connection</b><p class="note">This wire carries a binary signal and can branch to multiple destinations.</p><button id="branchBtn" class="smallbtn">Select branch point</button>';
+            let b = $("branchBtn");
+            if (b)
+              b.onclick = () => {
+                $("status").textContent =
+                  "Click the wire where you want the branch to start, then connect it to a pin.";
+              };
+          }
+        }
+        document.querySelectorAll(".tool[draggable=true]").forEach((t) => {
+          t.addEventListener("dragstart", (e) =>
+            e.dataTransfer.setData("type", t.dataset.type),
+          );
+        });
+        workspace.addEventListener("dragover", (e) => e.preventDefault());
+        workspace.addEventListener("drop", (e) => {
+          e.preventDefault();
+          let type = e.dataTransfer.getData("type");
+          if (!type) return;
+          let q = point(e);
+          let x = q.x,
+            y = q.y;
+          if (type === "input") x = 25;
+          if (type === "output") x = Math.max(25, svg.clientWidth - 145);
+          recordEdit();
+          makeNode(type, x, y);
+          run();
+        });
+        function deleteSelection() {
+          if (!selected && !selectedNodes.size) return;
+          recordEdit();
+          if (selectedNodes.size) {
+            removeWires(
+              (w) => selectedNodes.has(w.from) || selectedNodes.has(w.to),
+            );
+            nodes = nodes.filter((n) => !selectedNodes.has(n.id));
+          } else removeWires((w) => w.id === selected.id);
+          selected = null;
+          selectedNodes.clear();
+          wireStart = null;
+          marquee = null;
+          dragNode = null;
+          run();
+          $("status").textContent = "Selection deleted";
+        }
+        $("deleteBtn").onclick = deleteSelection;
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.target?.isContentEditable ||
+            e.target?.closest?.("input,textarea,select")
+          )
+            return;
+          const key = e.key.toLowerCase();
+          if (
+            (e.ctrlKey || e.metaKey) &&
+            !e.altKey &&
+            (key === "z" || key === "y")
+          ) {
+            e.preventDefault();
+            if (key === "y" || e.shiftKey) $("redoBtn").onclick();
+            else $("undoBtn").onclick();
+            return;
+          }
+          if (e.key !== "Backspace" && e.key !== "Delete") return;
+          if (!selected && !selectedNodes.size) return;
+          e.preventDefault();
+          deleteSelection();
+        });
+        $("clearBtn").onclick = () => {
+          if (!nodes.length || !confirm("Clear this circuit?")) return;
+          recordEdit();
+          nodes = [];
+          wires = [];
+          selected = null;
+          selectedNodes.clear();
+          wireStart = null;
+          simValues = {};
+          $("ioReadout").innerHTML = "";
+          $("simState").textContent = "No circuit evaluated";
+          render();
+        };
+        $("componentBtn").onclick = () => {
+          let ins = nodes.filter((n) => n.type === "input"),
+            outs = nodes.filter((n) => n.type === "output");
+          if (!ins.length || !outs.length) {
+            alert(
+              "Add at least one input block and one output block before creating a reusable component.",
+            );
+            return;
+          }
+          let name = prompt("Name this component:", "My Logic Component");
+          if (!name) return;
+          let data = {
+            name,
+            inputs: ins.map((n) => n.id),
+            outputs: outs.map((n) => n.id),
+            nodes: JSON.parse(JSON.stringify(nodes)),
+            wires: JSON.parse(JSON.stringify(wires)),
+          };
+          components.push(data);
+          let item = document.createElement("div");
+          item.className = "tool";
+          item.innerHTML =
+            '<div class="symbol">ƒ</div><div>' +
+            escapeHtml(name) +
+            "<small>" +
+            ins.length +
+            " inputs · " +
+            outs.length +
+            " outputs</small></div>";
+          item.draggable = true;
+          item.addEventListener("dragstart", (e) => {
+            e.dataTransfer.setData("component", String(components.length - 1));
+          });
+          $("componentList").appendChild(item);
+          toast("Reusable component created and added to your palette.");
+        };
+        workspace.addEventListener("drop", (e) => {
+          let ci = e.dataTransfer.getData("component");
+          if (ci === "") return;
+          e.preventDefault();
+          let q = point(e),
+            c = components[Number(ci)];
+          recordEdit();
+          makeNode("custom", q.x, q.y, { name: c.name, component: c });
+          specs.custom.ins = c.inputs.length;
+          specs.custom.outs = c.outputs.length;
+          run();
+        });
+        function escapeHtml(s) {
+          return s.replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        }
+        function toast(s) {
+          $("toast").textContent = s;
+          $("toast").classList.add("show");
+          setTimeout(() => $("toast").classList.remove("show"), 2300);
+        }
+        $("exportBtn").onclick = () => {
+          let data = { version: 1, nodes, wires, components };
+          let blob = new Blob([JSON.stringify(data, null, 2)], {
+              type: "application/json",
+            }),
+            a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "logiclab-circuit.json";
+          a.click();
+          URL.revokeObjectURL(a.href);
+        };
+        $("importBtn").onclick = () => {
+          let f = document.createElement("input");
+          f.type = "file";
+          f.accept = ".json,application/json";
+          f.onchange = () => {
+            let file = f.files[0];
+            if (!file) return;
+            let r = new FileReader();
+            r.onload = () => {
+              try {
+                let d = JSON.parse(r.result);
+                wireStart = null;
+                selected = null;
+                selectedNodes.clear();
+                nodes = d.nodes || [];
+                wires = d.wires || [];
+                components = d.components || [];
+                nextId =
+                  Math.max(
+                    1,
+                    ...nodes.map((n) => n.id),
+                    ...wires.map((w) => w.id),
+                  ) + 1;
+                undoStack.length = 0;
+                redoStack.length = 0;
+                updateHistoryButtons();
+                render();
+                run();
+                toast("Circuit imported.");
+              } catch (e) {
+                alert("That file could not be read as a LogicLab circuit.");
+              }
+            };
+            r.readAsText(file);
+          };
+          f.click();
+        };
+        const first = makeNode("input", 25, 110);
+        const second = makeNode("input", 25, 220);
+        const gate = makeNode("and", 235, 160);
+        const output = makeNode("output", 470, 165);
+        wires.push(
+          { id: nextId++, from: first.id, out: 0, to: gate.id, input: 0 },
+          { id: nextId++, from: second.id, out: 0, to: gate.id, input: 1 },
+          { id: nextId++, from: gate.id, out: 0, to: output.id, input: 0 },
+        );
+        run();
+      })();
+    </script>
+  </body>
+</html>

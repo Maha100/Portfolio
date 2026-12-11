@@ -479,6 +479,90 @@
         justify-content: space-between;
         gap: 20px;
       }
+      .circuit-art {
+        background: #0b1020;
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .circuit-window {
+        width: 100%;
+        max-width: 540px;
+        background: #101a2c;
+        border: 1px solid #293954;
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .project:hover .circuit-window {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 55px rgba(65, 160, 220, 0.15);
+      }
+      .circuit-header {
+        height: 43px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 13px;
+        background: #151f33;
+        border-bottom: 1px solid #293954;
+        color: #a9bad4;
+        font-size: 10px;
+      }
+      .window-dots {
+        display: flex;
+        gap: 5px;
+      }
+      .window-dots i,
+      .dots i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ff6d78;
+      }
+      .window-dots i:nth-child(2) {
+        background: #f4c96b;
+      }
+      .window-dots i:nth-child(3) {
+        background: #5bd69a;
+      }
+      .live-status {
+        margin-left: auto;
+        color: #63dfa4;
+        font-size: 9px;
+      }
+      .circuit-canvas {
+        padding: 12px 5px;
+        background-color: #0c1424;
+        background-image: radial-gradient(#293954 1px, transparent 1px);
+        background-size: 17px 17px;
+      }
+      .circuit-canvas svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .circuit-footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px;
+        background: #151f33;
+        border-top: 1px solid #293954;
+        color: #8294b0;
+        font-size: 8px;
+        letter-spacing: 0.5px;
+      }
+      .circuit-footer .running {
+        color: #63dfa4;
+      }
       @media (max-width: 760px) {
         .wrap {
           width: min(100% - 36px, 600px);
@@ -694,8 +778,8 @@
             <div>
               <h2>Building things. Understanding how they work.</h2>
               <p class="intro">
-                A selection of software and learning projects. My own repositories and
-                classroom artifacts.
+                A selection of software and learning projects. My own
+                repositories and classroom artifacts.
               </p>
             </div>
           </div>
@@ -772,7 +856,7 @@
               </div>
             </article>
             <article class="project">
-              <div class="project-art">
+              <!-- <div class="project-art">
                 <div class="code-window">
                   <div class="dots"><i></i><i></i><i></i></div>
                   <div class="code-line">
@@ -785,6 +869,207 @@
                   </div>
                   <div class="code-line">&nbsp;&nbsp;Test(project);</div>
                   <div class="code-line">}</div>
+                </div>
+              </div> -->
+
+              <div class="project-art circuit-art">
+                <div class="circuit-window">
+                  <div class="circuit-header">
+                    <div class="window-dots"><i></i><i></i><i></i></div>
+                    <span>LogicLab — Circuit Designer</span>
+                    <span class="live-status">● LIVE</span>
+                  </div>
+
+                  <div class="circuit-canvas">
+                    <svg
+                      viewBox="0 0 520 230"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <defs>
+                        <linearGradient id="wireGlow" x1="0" x2="1">
+                          <stop offset="0%" stop-color="#42c9f5" />
+                          <stop offset="100%" stop-color="#8b78ff" />
+                        </linearGradient>
+                        <filter id="glow">
+                          <feGaussianBlur stdDeviation="3" result="blur" />
+                          <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                          </feMerge>
+                        </filter>
+                      </defs>
+
+                      <!-- Circuit wires -->
+                      <g
+                        fill="none"
+                        stroke="url(#wireGlow)"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                      >
+                        <path d="M105 65 H170 V110 H205" />
+                        <path d="M105 165 H170 V130 H205" />
+                        <path d="M285 120 H345 V85 H395" />
+                        <path d="M345 120 V165 H395" />
+                      </g>
+
+                      <!-- Input blocks -->
+                      <g>
+                        <rect
+                          x="25"
+                          y="43"
+                          width="80"
+                          height="44"
+                          rx="8"
+                          fill="#18354a"
+                          stroke="#42c9f5"
+                        />
+                        <text
+                          x="65"
+                          y="60"
+                          text-anchor="middle"
+                          fill="#8bdcf9"
+                          font-size="10"
+                        >
+                          INPUT A
+                        </text>
+                        <text
+                          x="65"
+                          y="76"
+                          text-anchor="middle"
+                          fill="#ffffff"
+                          font-size="13"
+                          font-weight="bold"
+                        >
+                          1
+                        </text>
+
+                        <rect
+                          x="25"
+                          y="143"
+                          width="80"
+                          height="44"
+                          rx="8"
+                          fill="#18354a"
+                          stroke="#42c9f5"
+                        />
+                        <text
+                          x="65"
+                          y="160"
+                          text-anchor="middle"
+                          fill="#8bdcf9"
+                          font-size="10"
+                        >
+                          INPUT B
+                        </text>
+                        <text
+                          x="65"
+                          y="176"
+                          text-anchor="middle"
+                          fill="#ffffff"
+                          font-size="13"
+                          font-weight="bold"
+                        >
+                          1
+                        </text>
+                      </g>
+
+                      <!-- AND gate -->
+                      <rect
+                        x="205"
+                        y="91"
+                        width="80"
+                        height="58"
+                        rx="9"
+                        fill="#252548"
+                        stroke="#9385ff"
+                        stroke-width="1.5"
+                      />
+                      <text
+                        x="245"
+                        y="125"
+                        text-anchor="middle"
+                        fill="#c2baff"
+                        font-size="16"
+                        font-weight="bold"
+                      >
+                        AND
+                      </text>
+
+                      <!-- Outputs -->
+                      <g>
+                        <rect
+                          x="395"
+                          y="64"
+                          width="95"
+                          height="42"
+                          rx="8"
+                          fill="#173c35"
+                          stroke="#54d6a0"
+                        />
+                        <text
+                          x="442"
+                          y="81"
+                          text-anchor="middle"
+                          fill="#83e8bd"
+                          font-size="10"
+                        >
+                          OUTPUT 1
+                        </text>
+                        <text
+                          x="442"
+                          y="96"
+                          text-anchor="middle"
+                          fill="white"
+                          font-size="12"
+                          font-weight="bold"
+                        >
+                          HIGH
+                        </text>
+
+                        <rect
+                          x="395"
+                          y="144"
+                          width="95"
+                          height="42"
+                          rx="8"
+                          fill="#292b42"
+                          stroke="#777d9c"
+                        />
+                        <text
+                          x="442"
+                          y="161"
+                          text-anchor="middle"
+                          fill="#aab5d0"
+                          font-size="10"
+                        >
+                          OUTPUT 2
+                        </text>
+                        <text
+                          x="442"
+                          y="176"
+                          text-anchor="middle"
+                          fill="white"
+                          font-size="12"
+                          font-weight="bold"
+                        >
+                          LOW
+                        </text>
+                      </g>
+
+                      <!-- Connection points -->
+                      <g fill="#72ddff" filter="url(#glow)">
+                        <circle cx="170" cy="65" r="3" />
+                        <circle cx="170" cy="165" r="3" />
+                        <circle cx="345" cy="120" r="3" />
+                      </g>
+                    </svg>
+                  </div>
+
+                  <div class="circuit-footer">
+                    <span>◈ 4 COMPONENTS</span>
+                    <span>3 CONNECTIONS</span>
+                    <span class="running">● SIMULATION READY</span>
+                  </div>
                 </div>
               </div>
               <div class="project-body">
@@ -890,8 +1175,8 @@
             <div>
               <h2>Technical depth. Clear instruction.</h2>
               <p class="intro">
-                A working list of areas tailored to my actual experience and
-                the courses I intend to teach.
+                A working list of areas tailored to my actual experience and the
+                courses I intend to teach.
               </p>
             </div>
           </div>
@@ -923,16 +1208,22 @@
             <div>
               <h2>Education & credentials.</h2>
               <p class="intro">
-                These are my verified qualifications and 
-                relevant professional learning.
+                These are my verified qualifications and relevant professional
+                learning.
               </p>
             </div>
           </div>
           <div class="credentials">
             <div class="credential">
               <h3>Education</h3>
-              <p>B.Tech (Information Technology) · Karpagam College of Engineering</p>
-              <p>Currently pursuing an MBA (HR and Healthcare) · Sikkim Manipal University</p>
+              <p>
+                B.Tech (Information Technology) · Karpagam College of
+                Engineering
+              </p>
+              <p>
+                Currently pursuing an MBA (HR and Healthcare) · Sikkim Manipal
+                University
+              </p>
             </div>
             <div class="credential">
               <h3>Teaching certification</h3>
